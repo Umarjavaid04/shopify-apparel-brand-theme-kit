@@ -1,0 +1,55 @@
+{%- comment -%}
+  Native Shopify policy pages (/policies/*).
+  Renders official policy.body unchanged. Custom display title only for refund.
+  Hides accidental Theme Editor footer HTML sometimes embedded in refund body.
+{%- endcomment -%}
+
+{%- liquid
+  assign faith_policy = nil
+  assign faith_policy_title = ''
+
+  if shop.refund_policy != blank and request.path == shop.refund_policy.url
+    assign faith_policy = shop.refund_policy
+    assign faith_policy_title = 'Returns, Exchanges & Refunds'
+  elsif shop.shipping_policy != blank and request.path == shop.shipping_policy.url
+    assign faith_policy = shop.shipping_policy
+    assign faith_policy_title = shop.shipping_policy.title
+  elsif shop.privacy_policy != blank and request.path == shop.privacy_policy.url
+    assign faith_policy = shop.privacy_policy
+    assign faith_policy_title = shop.privacy_policy.title
+  elsif shop.terms_of_service != blank and request.path == shop.terms_of_service.url
+    assign faith_policy = shop.terms_of_service
+    assign faith_policy_title = shop.terms_of_service.title
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-main-policy .shopify-section-group-footer-group {
+    display: none !important;
+  }
+{%- endstyle -%}
+
+{%- if faith_policy != blank -%}
+  <section class="faith-info-page" aria-labelledby="FaithInfoPolicyHeading">
+    <div class="faith-info-page__inner">
+      <header class="faith-info-page__header">
+        <h1 id="FaithInfoPolicyHeading" class="faith-info-page__title">
+          {{ faith_policy_title | escape }}
+        </h1>
+        <div class="faith-info-page__rule" aria-hidden="true"></div>
+      </header>
+      <div class="faith-info-page__body rte">
+        {{ faith_policy.body }}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Policy",
+  "tag": "section",
+  "class": "section-main-policy",
+  "settings": []
+}
+{% endschema %}

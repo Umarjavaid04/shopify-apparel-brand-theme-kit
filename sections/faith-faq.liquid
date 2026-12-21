@@ -1,0 +1,234 @@
+{%- style -%}
+  .section-{{ section.id }}-faq {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 48 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 64 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-faq {
+      padding-top: {{ section.settings.padding_top_desktop | default: 72 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 88 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="faith-faq section-{{ section.id }}-faq"
+  aria-labelledby="FaithFaqHeading-{{ section.id }}"
+>
+  <div class="faith-faq__inner">
+    <header class="faith-faq__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-faq__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 id="FaithFaqHeading-{{ section.id }}" class="faith-faq__title">
+        {{ section.settings.heading | default: 'Frequently Asked Questions' }}
+      </h1>
+
+      {%- if section.settings.intro != blank -%}
+        <p class="faith-faq__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.groups_hint != blank -%}
+        <p class="faith-faq__groups-hint">{{ section.settings.groups_hint }}</p>
+      {%- endif -%}
+
+      <div class="faith-faq__rule" aria-hidden="true"></div>
+    </header>
+
+    <div class="faith-faq__list">
+      {%- liquid
+        assign faq_group_open = false
+        assign faq_group_index = 0
+      -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'category' -%}
+            {%- if block.settings.title != blank -%}
+              {%- if faq_group_open -%}
+                </div>
+                </details>
+              {%- endif -%}
+              {%- assign faq_group_open = true -%}
+              {%- assign faq_group_index = faq_group_index | plus: 1 -%}
+              <details
+                class="faith-faq-group"
+                {% if faq_group_index == 1 %}open{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <summary class="faith-faq-group__summary">
+                  <span class="faith-faq-group__title">{{ block.settings.title | escape }}</span>
+                  <span class="faith-faq-group__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faith-faq-group__items">
+            {%- endif -%}
+          {%- when 'faq_item' -%}
+            {%- if block.settings.question != blank -%}
+              {%- unless faq_group_open -%}
+                {%- assign faq_group_open = true -%}
+                <details class="faith-faq-group" open>
+                  <summary class="faith-faq-group__summary">
+                    <span class="faith-faq-group__title">General</span>
+                    <span class="faith-faq-group__icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faith-faq-group__items">
+              {%- endunless -%}
+              <details class="faith-faq-item" {{ block.shopify_attributes }}>
+                <summary class="faith-faq-item__summary">
+                  <span class="faith-faq-item__question">{{ block.settings.question | escape }}</span>
+                  <span class="faith-faq-item__icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faith-faq-item__answer">
+                  <div class="faith-faq-item__answer-inner rte">
+                    {%- if block.settings.answer != blank -%}
+                      {{ block.settings.answer }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              </details>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+      {%- if faq_group_open -%}
+        </div>
+        </details>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.footer_note != blank or pages.contact != blank -%}
+      <p class="faith-faq__note">
+        {%- if pages.contact != blank -%}
+          Still need help? <a href="{{ pages.contact.url }}">Contact us</a> and our team will be glad to assist.
+        {%- else -%}
+          {{ section.settings.footer_note }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Faith FAQ",
+  "tag": "section",
+  "class": "section-faith-faq",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CUSTOMER CARE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Answers to common questions about orders, shipping, returns, and shopping with Faith Real Apparel."
+    },
+    {
+      "type": "textarea",
+      "id": "groups_hint",
+      "label": "Groups hint",
+      "default": "Click a section heading to expand each group."
+    },
+    {
+      "type": "textarea",
+      "id": "footer_note",
+      "label": "Footer note",
+      "default": "Still need help? Contact us and our team will be glad to assist."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Broader Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section title",
+          "default": "Apparel",
+          "info": "Place FAQ items below this block to group them. Example: Apparel, Shipping & Returns."
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How can I contact support?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Visit our Contact page. We’re happy to help.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faith FAQ"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,167 @@
+{%- style -%}
+  .section-{{ section.id }}-hero {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-hero {
+      padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="faith-ambassador-hero section-{{ section.id }}-hero" aria-label="{{ section.settings.heading | default: 'Represent Something Real' }}">
+  <div class="faith-ambassador-hero__inner {% if section.settings.image != blank %}faith-ambassador-hero__inner--with-image{% else %}faith-ambassador-hero__inner--text-only{% endif %}">
+    
+    <!-- Content Column -->
+    <div class="faith-ambassador-hero__content faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-ambassador-hero__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="faith-ambassador-hero__title">
+          {{ section.settings.heading }}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.copy != blank -%}
+        <div class="faith-ambassador-hero__copy">
+          {{ section.settings.copy | newline_to_br }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <div class="faith-ambassador-hero__action">
+          <a
+            href="{{ section.settings.application_url | default: '#AmbassadorApplySection' }}"
+            class="faith-ambassador-btn faith-ambassador-btn--primary"
+            {% if section.settings.application_url contains 'http' %}target="_blank" rel="noopener"{% endif %}
+          >
+            <span>{{ section.settings.cta_label }}</span>
+            <span class="faith-ambassador-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Optional Image Column -->
+    {%- if section.settings.image != blank -%}
+      <div class="faith-ambassador-hero__media-col faith-reveal faith-stagger-1">
+        <div class="faith-ambassador-hero__image-wrap">
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              class: 'faith-ambassador-hero__img',
+              widths: '400, 600, 800, 1000, 1400',
+              alt: section.settings.heading | default: 'Faith Real Apparel Ambassadors'
+          }}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ambassador — Hero",
+  "tag": "section",
+  "class": "section-brand-ambassador-hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FAITH REAL COMMUNITY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Represent Something Real."
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting Copy",
+      "default": "Faith Real Apparel is more than clothing — it’s a daily statement of purpose and belief. Join our community of ambassadors helping share faith, encouragement, and truth in everyday life."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Button Label",
+      "default": "BECOME AN AMBASSADOR"
+    },
+    {
+      "type": "url",
+      "id": "application_url",
+      "label": "Ambassador Application URL (GOAFFPRO)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ambassador — Hero"
+    }
+  ]
+}
+{% endschema %}

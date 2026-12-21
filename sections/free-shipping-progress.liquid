@@ -1,0 +1,300 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .faith-shipping-progress-wrapper {
+    width: 100%;
+    background-color: transparent;
+  }
+
+  .faith-shipping-progress-wrapper .page-width {
+    max-width: 1180px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 990px) {
+    .faith-shipping-progress-wrapper .page-width {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  .faith-shipping-card {
+    background-color: {{ section.settings.card_bg | default: '#FAF4EC' }};
+    border-radius: 8px;
+    padding: 1.6rem 2.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .faith-shipping-card__icon-wrap {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1A1D20;
+  }
+
+  .faith-shipping-card__content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .faith-shipping-card__message {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #23272B;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .faith-shipping-card__highlight {
+    color: {{ section.settings.highlight_color | default: '#D98A3C' }};
+    font-weight: 700;
+  }
+
+  .faith-shipping-card__bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    width: 100%;
+  }
+
+  .faith-shipping-card__track {
+    flex: 1 1 auto;
+    height: 12px !important;
+    background-color: #E2DBD0 !important;
+    border-radius: 100px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .faith-shipping-card__fill {
+    height: 100% !important;
+    min-height: 12px !important;
+    background-color: #4A6B82 !important;
+    background: #4A6B82 !important;
+    border-radius: 100px !important;
+    display: block !important;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .faith-shipping-card__goal {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #333940;
+    letter-spacing: 0.02em;
+  }
+
+  @media screen and (max-width: 600px) {
+    .faith-shipping-card {
+      padding: 1.4rem 1.6rem;
+      gap: 1.2rem;
+    }
+
+    .faith-shipping-card__icon-wrap {
+      width: 36px;
+      height: 36px;
+    }
+
+    .faith-shipping-card__message {
+      font-size: 1.3rem;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign threshold_number = section.settings.threshold | default: 100
+  assign threshold_cents = threshold_number | times: 100
+  assign current_total_cents = cart.total_price
+
+  if current_total_cents >= threshold_cents
+    assign is_unlocked = true
+    assign progress_percent = 100
+    assign remaining_cents = 0
+  else
+    assign is_unlocked = false
+    assign remaining_cents = threshold_cents | minus: current_total_cents
+    assign progress_percent = current_total_cents | times: 100.0 | divided_by: threshold_cents | round
+    if progress_percent < 5 and current_total_cents > 0
+      assign progress_percent = 5
+    endif
+  endif
+-%}
+
+<div
+  class="faith-shipping-progress-wrapper section-{{ section.id }}-padding"
+  data-threshold-cents="{{ threshold_cents }}"
+  data-threshold-number="{{ threshold_number }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="faith-shipping-card">
+      
+      <!-- Truck Icon -->
+      <div class="faith-shipping-card__icon-wrap" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Truck body -->
+          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+          <path d="M15 18H9"/>
+          <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14v10Z"/>
+          <circle cx="17" cy="18.5" r="2.5"/>
+          <circle cx="7" cy="18.5" r="2.5"/>
+          <!-- Speed / motion lines -->
+          <line x1="1" y1="9" x2="3" y2="9"/>
+          <line x1="0" y1="12" x2="2.5" y2="12"/>
+          <line x1="1" y1="15" x2="3" y2="15"/>
+        </svg>
+      </div>
+
+      <!-- Content Area -->
+      <div class="faith-shipping-card__content">
+        <p class="faith-shipping-card__message" id="FaithShippingMessage">
+          {%- if is_unlocked -%}
+            🎉 You've unlocked <span class="faith-shipping-card__highlight">FREE U.S. Shipping!</span>
+          {%- else -%}
+            You're <span class="faith-shipping-card__highlight" id="FaithShippingAmount">{{ remaining_cents | money }}</span> away from free U.S. shipping!
+          {%- endif -%}
+        </p>
+
+        <div class="faith-shipping-card__bar-row">
+          <div class="faith-shipping-card__track">
+            <div
+              class="faith-shipping-card__fill"
+              id="FaithShippingBar"
+              style="width: {{ progress_percent }}%;"
+            ></div>
+          </div>
+          <span class="faith-shipping-card__goal">${{ threshold_number }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function updateShippingBar() {
+      fetch('/cart.js')
+        .then(res => res.json())
+        .then(cart => {
+          const wrapper = document.querySelector('.faith-shipping-progress-wrapper');
+          if (!wrapper) return;
+
+          const thresholdCents = parseInt(wrapper.dataset.thresholdCents, 10) || 10000;
+          const thresholdNumber = wrapper.dataset.thresholdNumber || '100';
+          const totalCents = cart.total_price;
+          const msgEl = document.getElementById('FaithShippingMessage');
+          const barEl = document.getElementById('FaithShippingBar');
+
+          if (totalCents >= thresholdCents) {
+            if (msgEl) msgEl.innerHTML = '🎉 You\'ve unlocked <span class="faith-shipping-card__highlight">FREE U.S. Shipping!</span>';
+            if (barEl) {
+              barEl.style.setProperty('width', '100%', 'important');
+              barEl.style.setProperty('background-color', '#4A6B82', 'important');
+            }
+          } else {
+            const remaining = thresholdCents - totalCents;
+            const remainingFormatted = (remaining / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            let percent = Math.round((totalCents / thresholdCents) * 100);
+            if (percent < 5 && totalCents > 0) percent = 5;
+
+            if (msgEl) msgEl.innerHTML = `You're <span class="faith-shipping-card__highlight">${remainingFormatted}</span> away from free U.S. shipping!`;
+            if (barEl) {
+              barEl.style.setProperty('width', percent + '%', 'important');
+              barEl.style.setProperty('background-color', '#4A6B82', 'important');
+            }
+          }
+        })
+        .catch(err => console.error('Error fetching cart:', err));
+    }
+
+    // Listen to document clicks on ATC or cart updates
+    document.addEventListener('DOMContentLoaded', updateShippingBar);
+    window.addEventListener('load', updateShippingBar);
+    document.addEventListener('cart:updated', updateShippingBar);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free Shipping Bar",
+  "tag": "section",
+  "class": "section-free-shipping-progress",
+  "settings": [
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "Free Shipping Goal ($)",
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background Color",
+      "default": "#FAF4EC"
+    },
+    {
+      "type": "color",
+      "id": "bar_color",
+      "label": "Progress Bar Color",
+      "default": "#557591"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlighted Text Color",
+      "default": "#D98A3C"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free Shipping Bar"
+    }
+  ]
+}
+{% endschema %}

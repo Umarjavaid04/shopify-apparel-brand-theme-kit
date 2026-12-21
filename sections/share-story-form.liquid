@@ -1,0 +1,364 @@
+{%- style -%}
+  .section-{{ section.id }}-form {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-form {
+      padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="faith-story-form-section section-{{ section.id }}-form" id="ShareStoryForm" aria-labelledby="ShareStoryHeading-{{ section.id }}">
+  <div class="faith-story-form-section__inner">
+    
+    <!-- Section Header -->
+    <div class="faith-story-form-section__header faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-story-form-section__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+
+      <h2 id="ShareStoryHeading-{{ section.id }}" class="faith-story-form-section__title">
+        {{ section.settings.heading | default: 'Share Your Story' }}
+      </h2>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="faith-story-form-section__subtitle">
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Form Container -->
+    <div class="faith-story-form-card faith-reveal faith-stagger-1">
+      
+      <!-- Success State (Shown when contact_posted=true) -->
+      <div id="ShareStorySuccess-{{ section.id }}" class="faith-story-form__success" style="display: none;" role="status">
+        <div class="faith-story-form__success-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h3 class="faith-story-form__success-title">{{ section.settings.success_title | default: 'Thank you for sharing your story.' }}</h3>
+        <p class="faith-story-form__success-text">
+          {{ section.settings.success_text | default: 'Your submission has been received. Our team will review it with care.' }}
+        </p>
+      </div>
+
+      <!-- Form Wrapper -->
+      <div id="ShareStoryFormWrapper-{{ section.id }}" class="faith-story-form-wrapper">
+        {%- capture return_destination %}{{ page.url | default: request.path }}?view=share-your-story&contact_posted=true#ShareStoryForm{% endcapture -%}
+        {%- form 'contact', id: 'ContactStoryForm', class: 'faith-story-form', return_to: return_destination -%}
+
+          <!-- Error State -->
+          {%- if form.errors -%}
+            <div id="StoryFormError-{{ section.id }}" class="faith-story-form__error-banner" tabindex="-1" autofocus role="alert">
+              <h3 class="faith-story-form__error-title">Please check the following details:</h3>
+              <ul class="faith-story-form__error-list">
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{ form.errors.messages[field] }}
+                    {%- else -%}
+                      <a href="#StoryForm-{{ field }}">
+                        {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="faith-story-form__fields">
+            <!-- Hidden Tag to identify in Shopify Admin -->
+            <input type="hidden" name="contact[tags]" value="share-your-story-submission">
+
+            <!-- Row 1: Name Fields -->
+            <div class="faith-story-form__row faith-story-form__row--2col">
+              <div class="faith-story-form__group">
+                <label for="StoryForm-FirstName" class="faith-story-form__label">
+                  First Name <span class="faith-story-form__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="StoryForm-FirstName"
+                  name="contact[First Name]"
+                  class="faith-story-form__input"
+                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.first_name }}{% endif %}"
+                  autocomplete="given-name"
+                  required
+                  placeholder="First name"
+                >
+              </div>
+
+              <div class="faith-story-form__group">
+                <label for="StoryForm-LastName" class="faith-story-form__label">
+                  Last Name <span class="faith-story-form__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="StoryForm-LastName"
+                  name="contact[Last Name]"
+                  class="faith-story-form__input"
+                  value="{% if customer %}{{ customer.last_name }}{% endif %}"
+                  autocomplete="family-name"
+                  required
+                  placeholder="Last name"
+                >
+              </div>
+            </div>
+
+            <!-- Row 2: Email & Social Handle -->
+            <div class="faith-story-form__row faith-story-form__row--2col">
+              <div class="faith-story-form__group">
+                <label for="StoryForm-Email" class="faith-story-form__label">
+                  Email Address <span class="faith-story-form__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="StoryForm-Email"
+                  name="contact[email]"
+                  class="faith-story-form__input"
+                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  aria-required="true"
+                  {% if form.errors contains 'email' %}
+                    aria-invalid="true"
+                    aria-describedby="StoryForm-email-error"
+                  {% endif %}
+                  required
+                  placeholder="you@example.com"
+                >
+              </div>
+
+              <div class="faith-story-form__group">
+                <label for="StoryForm-Social" class="faith-story-form__label">
+                  Instagram / Social Handle <span class="faith-story-form__optional">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="StoryForm-Social"
+                  name="contact[Instagram Handle]"
+                  class="faith-story-form__input"
+                  placeholder="@yourhandle"
+                >
+              </div>
+            </div>
+
+            <!-- Row 3: Story Title -->
+            <div class="faith-story-form__group">
+              <label for="StoryForm-Title" class="faith-story-form__label">
+                Story Title <span class="faith-story-form__optional">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="StoryForm-Title"
+                name="contact[Story Title]"
+                class="faith-story-form__input"
+                placeholder="Give your story a title or theme"
+              >
+            </div>
+
+            <!-- Row 4: Your Story Textarea -->
+            <div class="faith-story-form__group">
+              <label for="StoryForm-Body" class="faith-story-form__label">
+                Your Story <span class="faith-story-form__required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                rows="8"
+                id="StoryForm-Body"
+                name="contact[body]"
+                class="faith-story-form__textarea"
+                aria-required="true"
+                required
+                placeholder="Share your testimony, a defining season, an encouragement, or how faith has carried you through real moments in your life..."
+              >{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+            </div>
+
+            <!-- Notice & Consent Checkbox -->
+            <div class="faith-story-form__consent-box">
+              <label class="faith-story-form__checkbox-label">
+                <input
+                  type="checkbox"
+                  name="contact[Consent to Review & Contact]"
+                  id="StoryForm-Consent"
+                  class="faith-story-form__checkbox"
+                  value="Yes, I give permission to review and contact me regarding my story."
+                  required
+                  aria-required="true"
+                >
+                <span class="faith-story-form__checkbox-custom" aria-hidden="true"></span>
+                <span class="faith-story-form__checkbox-text">
+                  {{ section.settings.consent_text | default: 'I give Faith Real Apparel permission to review my submission and contact me via email regarding the possibility of sharing my story with the community.' }}
+                </span>
+              </label>
+
+              <p class="faith-story-form__privacy-note">
+                Submitting your story does not guarantee publication. Every story is reviewed with care and respect by our team. For details on how we handle personal information, please review our
+                <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" class="faith-story-form__link" target="_blank" rel="noopener">Privacy Policy</a>.
+              </p>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="faith-story-form__action">
+              <button type="submit" class="faith-story-btn faith-story-btn--submit" id="StoryFormSubmit-{{ section.id }}">
+                <span class="faith-story-btn__text">{{ section.settings.submit_label | default: 'SUBMIT MY STORY' }}</span>
+                <span class="faith-story-btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+          </div>
+
+        {%- endform -%}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function() {
+    function initStoryFormDisplay() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var hasError = document.getElementById('StoryFormError-{{ section.id }}');
+        var isPosted = params.get('contact_posted') === 'true';
+
+        if (isPosted && !hasError) {
+          var formWrapper = document.getElementById('ShareStoryFormWrapper-{{ section.id }}');
+          var successBox = document.getElementById('ShareStorySuccess-{{ section.id }}');
+
+          if (formWrapper) {
+            formWrapper.style.display = 'none';
+          }
+          if (successBox) {
+            successBox.style.display = 'block';
+            successBox.setAttribute('tabindex', '-1');
+            successBox.focus();
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStoryFormDisplay);
+    } else {
+      initStoryFormDisplay();
+    }
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "Share Story — Form",
+  "tag": "section",
+  "class": "section-share-story-form",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "COMMUNITY SUBMISSIONS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Share Your Story"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting Line",
+      "default": "Tell us what faith has looked like in your real life."
+    },
+    {
+      "type": "textarea",
+      "id": "consent_text",
+      "label": "Consent Checkbox Label",
+      "default": "I give Faith Real Apparel permission to review my submission and contact me via email regarding the possibility of sharing my story with the community."
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit Button Label",
+      "default": "SUBMIT MY STORY"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success Title",
+      "default": "Thank you for sharing your story."
+    },
+    {
+      "type": "textarea",
+      "id": "success_text",
+      "label": "Success Message",
+      "default": "Your submission has been received. Our team will review it with care."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "presets": [
+    {
+      "name": "Share Story — Form"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,192 @@
+{%- style -%}
+  .section-{{ section.id }}-faq {
+    background-color: {{ section.settings.bg_color | default: '#F5EFEB' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-faq {
+      padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="faith-ambassador-faq section-{{ section.id }}-faq" aria-labelledby="AmbassadorFaqHeading-{{ section.id }}">
+  <div class="faith-ambassador-faq__inner">
+    
+    <!-- Section Header -->
+    <div class="faith-ambassador-faq__header faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-ambassador-faq__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+
+      <h2 id="AmbassadorFaqHeading-{{ section.id }}" class="faith-ambassador-faq__title">
+        {{ section.settings.heading | default: 'Frequently Asked Questions' }}
+      </h2>
+
+      {%- if section.settings.copy != blank -%}
+        <p class="faith-ambassador-faq__subtitle">
+          {{ section.settings.copy }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- FAQ Accordion List -->
+    <div class="faith-ambassador-faq__accordion faith-reveal faith-stagger-1">
+      {%- for block in section.blocks -%}
+        <details class="faith-ambassador-faq-item" {{ block.shopify_attributes }}>
+          <summary class="faith-ambassador-faq-item__summary">
+            <span class="faith-ambassador-faq-item__question">{{ block.settings.question }}</span>
+            <span class="faith-ambassador-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faith-ambassador-faq-item__answer">
+            <div class="faith-ambassador-faq-item__answer-inner">
+              {{ block.settings.answer | newline_to_br }}
+            </div>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ambassador — FAQ",
+  "tag": "section",
+  "class": "section-brand-ambassador-faq",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F5EFEB"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CLEAR ANSWERS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting Copy",
+      "default": "Everything you need to know before submitting your application."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Who is eligible to apply?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Anyone with an authentic passion for Christian faith and purposeful apparel is welcome to apply."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ambassador — FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Who can apply to become an ambassador?",
+            "answer": "Anyone who loves Faith Real Apparel, believes in our mission, and wants to share encouragement with their community is welcome to apply. We review every application individually."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need a large social media following?",
+            "answer": "No! We care much more about authenticity, engagement, and shared values than follower count. Whether you have 200 followers or 20,000, we’d love to connect."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do referrals get tracked?",
+            "answer": "When you are approved, you will receive a personal tracking link managed through our ambassador platform. Qualifying purchases made through your link will be credited to your account."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "When will I know if my application is approved?",
+            "answer": "Our team reviews submissions as they are received and will be in touch via email regarding your application status."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Who do I contact if I have questions?",
+            "answer": "You can reach out to our team at any time by contacting us through our main store contact page."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

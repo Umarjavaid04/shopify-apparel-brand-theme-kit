@@ -1,0 +1,77 @@
+{% comment %}
+  Faith Real Size Guide modal — content from assigned Size Chart metaobject.
+
+  Accepts:
+  - size_chart: {Metaobject} product.metafields.custom.size_chart.value
+  - section_id: {String} section.id
+
+  Expected metaobject type handle: size_chart
+  Fields:
+  - name (single_line_text) — required display name / model
+  - subtitle (single_line_text, optional)
+  - fit_note (multi_line_text, optional)
+  - measurement_table (rich_text_field, optional)
+  - chart_image (file_reference, optional image)
+  - notes (multi_line_text, optional)
+{% endcomment %}
+{%- if size_chart != blank -%}
+  <dialog
+    id="FaithSizeGuideModal-{{ section_id }}"
+    class="faith-size-modal"
+    aria-labelledby="FaithSizeGuideTitle-{{ section_id }}"
+  >
+    <div class="faith-size-modal__content">
+      <div class="faith-size-modal__header">
+        <h3 id="FaithSizeGuideTitle-{{ section_id }}" class="faith-size-modal__title">
+          {%- if size_chart.name != blank -%}
+            {{ size_chart.name | escape }}
+          {%- else -%}
+            Size Guide & Fit
+          {%- endif -%}
+        </h3>
+        <button
+          type="button"
+          class="faith-size-modal__close"
+          onclick="document.getElementById('FaithSizeGuideModal-{{ section_id }}')?.close()"
+          aria-label="Close size guide"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="faith-size-modal__body">
+        {%- if size_chart.subtitle != blank -%}
+          <p class="faith-size-modal__subtitle">{{ size_chart.subtitle | escape }}</p>
+        {%- endif -%}
+
+        {%- if size_chart.fit_note != blank -%}
+          <p class="faith-size-modal__note">{{ size_chart.fit_note | escape | newline_to_br }}</p>
+        {%- endif -%}
+
+        {%- if size_chart.chart_image != blank -%}
+          <div class="faith-size-table-wrap faith-size-chart-image-wrap">
+            {{
+              size_chart.chart_image
+              | image_url: width: 1200
+              | image_tag: loading: 'lazy', class: 'faith-size-chart-image', alt: size_chart.name
+            }}
+          </div>
+        {%- endif -%}
+
+        {%- if size_chart.measurement_table != blank -%}
+          <div class="faith-size-table-wrap faith-size-table-wrap--rte">
+            <div class="faith-size-chart-content rte">
+              {{ size_chart.measurement_table | metafield_tag }}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if size_chart.notes != blank -%}
+          <div class="faith-size-care-tip">
+            {{ size_chart.notes | escape | newline_to_br }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </dialog>
+{%- endif -%}

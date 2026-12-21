@@ -1,0 +1,96 @@
+{% doc %}
+  Faith Real cart free-shipping progress — matches PDP shipping card ($100).
+  Hidden when the cart is empty. Dawn section re-renders and
+  faithUpdateCartFreeShipping() keep values in sync after AJAX cart updates.
+
+  @param {string} [context] - Optional label for accessibility (e.g. drawer, page, notification)
+{% enddoc %}
+
+{%- liquid
+  assign threshold_dollars = 100
+  assign threshold_cents = threshold_dollars | times: 100
+  assign cart_total_cents = cart.total_price
+  assign currency_code = cart.currency.iso_code | default: shop.currency
+  assign progress_percent = 0
+  assign remaining_cents = threshold_cents
+  assign is_unlocked = false
+  assign is_empty_cart = false
+
+  if cart == empty or cart.item_count == 0
+    assign is_empty_cart = true
+  endif
+
+  if cart_total_cents >= threshold_cents
+    assign is_unlocked = true
+    assign progress_percent = 100
+    assign remaining_cents = 0
+  elsif cart_total_cents > 0
+    assign remaining_cents = threshold_cents | minus: cart_total_cents
+    assign progress_percent = cart_total_cents | times: 100.0 | divided_by: threshold_cents | round
+    if progress_percent > 100
+      assign progress_percent = 100
+    endif
+    if progress_percent < 5
+      assign progress_percent = 5
+    endif
+  endif
+
+  if context == blank
+    assign context = 'cart'
+  endif
+-%}
+
+<div
+  class="faith-cart-fs"
+  data-faith-cart-fs
+  data-threshold-cents="{{ threshold_cents }}"
+  data-threshold-number="{{ threshold_dollars }}"
+  data-currency="{{ currency_code }}"
+  data-cart-total-cents="{{ cart_total_cents }}"
+  data-unlocked="{{ is_unlocked }}"
+  {% if is_empty_cart %}hidden{% endif %}
+>
+  <div class="faith-cart-fs__card">
+    <div class="faith-cart-fs__icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+        <path d="M15 18H9"/>
+        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14v10Z"/>
+        <circle cx="17" cy="18.5" r="2.5"/>
+        <circle cx="7" cy="18.5" r="2.5"/>
+        <line x1="1" y1="9" x2="3" y2="9"/>
+        <line x1="0" y1="12" x2="2.5" y2="12"/>
+        <line x1="1" y1="15" x2="3" y2="15"/>
+      </svg>
+    </div>
+
+    <div class="faith-cart-fs__content">
+      <p class="faith-cart-fs__message" data-faith-cart-fs-message role="status">
+        {%- if is_unlocked -%}
+          You've unlocked <span class="faith-cart-fs__highlight">FREE U.S. Shipping!</span>
+        {%- else -%}
+          You're <span class="faith-cart-fs__highlight" data-faith-cart-fs-amount>{{ remaining_cents | money }}</span> away from free U.S. shipping!
+        {%- endif -%}
+      </p>
+
+      <div class="faith-cart-fs__bar-row">
+        <div
+          class="faith-cart-fs__track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{ progress_percent }}"
+          aria-label="Free shipping progress for {{ context }}"
+          data-faith-cart-fs-track
+        >
+          <div
+            class="faith-cart-fs__fill{% if is_unlocked %} faith-cart-fs__fill--unlocked{% endif %}"
+            data-faith-cart-fs-fill
+            style="width: {{ progress_percent }}% !important; background-color: #4A6B82 !important;"
+          ></div>
+        </div>
+        <span class="faith-cart-fs__goal" data-faith-cart-fs-goal>${{ threshold_dollars }}</span>
+      </div>
+    </div>
+  </div>
+</div>

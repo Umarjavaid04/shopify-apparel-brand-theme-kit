@@ -1,0 +1,7604 @@
+/* ==========================================================================
+   FAITH REAL APPAREL - THEME CUSTOM STYLING & PREMIUM MOTION SYSTEM
+   Aesthetic: Warm, Light, Authentic, Mature Christian Apparel
+   CRO, AOV & Refined Editorial Micro-Interactions
+   ========================================================================== */
+
+:root {
+  --faith-warm-bg: #FAF8F5;
+  --faith-linen: #F2EDE6;
+  --faith-sand: #E8E2D9;
+  --faith-charcoal: #232528;
+  --faith-muted: #64686D;
+  --faith-gold: #C48A57;
+  --faith-gold-light: #F7EFE8;
+  --faith-border: rgba(35, 37, 40, 0.12);
+  --faith-shadow-subtle: 0 4px 20px rgba(35, 37, 40, 0.05);
+  --faith-shadow-hover: 0 10px 28px rgba(35, 37, 40, 0.10);
+  --faith-radius: 6px;
+  --faith-radius-lg: 12px;
+
+  /* Premium Motion System Tokens */
+  --faith-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --faith-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --faith-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --faith-dur-fast: 300ms;
+  --faith-dur-base: 450ms;
+  --faith-dur-slow: 750ms;
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE VIEWPORT PROTECTION
+   Prevent horizontal scrollbars and white overflow space on mobile devices
+   ========================================================================== */
+html,
+body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* ==========================================================================
+   HEADER SYSTEM - FAITH REAL APPAREL PREMIUM HEADER v2
+   Reference: Approved mockup – Deep Slate / Warm Cream / Eucalyptus
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ANNOUNCEMENT BAR OVERRIDE
+   -------------------------------------------------------------------------- */
+.faith-header-announcement {
+  background-color: #31485C !important;
+  color: #F3EEE6 !important;
+}
+
+/* Override Dawn's announcement bar when using scheme-4 or any dark scheme */
+.utility-bar.faith-announcement-override {
+  background-color: #31485C;
+  color: #F3EEE6;
+  padding: 0.75rem 2rem;
+}
+
+.utility-bar.faith-announcement-override .announcement-bar__message {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F3EEE6;
+  text-align: center;
+  margin: 0;
+}
+
+.utility-bar.faith-announcement-override a,
+.utility-bar.faith-announcement-override .announcement-bar__link {
+  color: #F3EEE6 !important;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER WRAPPER & CONTAINER
+   -------------------------------------------------------------------------- */
+.faith-header-wrapper {
+  background-color: #F8F4EE;
+  border-bottom: 1px solid #E8E2D8;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+  /* Keep overflow hidden on mobile to strictly prevent horizontal scrolling */
+  overflow: hidden;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-header-wrapper {
+    /* Overflow visible only on desktop so mega menu panel can drop below header */
+    overflow: visible;
+  }
+}
+
+.faith-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.6rem 3rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-header {
+    padding: 1.8rem 4rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-header {
+    padding: 2rem 5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LOGO / WORDMARK (Left Column)
+   -------------------------------------------------------------------------- */
+.faith-header__logo-wrap {
+  justify-self: start;
+}
+
+.faith-header__logo-heading {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+.faith-header__logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #31485C;
+}
+
+.faith-header__logo-img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.faith-header__wordmark {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #31485C;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-header__wordmark {
+    font-size: 2.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DESKTOP CENTER NAVIGATION
+   -------------------------------------------------------------------------- */
+.faith-header__nav {
+  justify-self: center;
+}
+
+.faith-header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faith-header__nav-item {
+  position: relative;
+}
+
+.faith-header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.4rem;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #31485C;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-header__nav-link {
+    padding: 0.6rem 1.7rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* Underline grow animation */
+.faith-header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 1.5px;
+  background-color: #6F8F8A;
+  transition: transform 0.35s var(--faith-ease);
+  transform-origin: center;
+}
+
+.faith-header__nav-link:hover {
+  color: #6F8F8A;
+}
+
+.faith-header__nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* SHOP active state: eucalyptus underline when open */
+.faith-header__nav-link--shop.is-open {
+  color: #6F8F8A;
+}
+
+.faith-header__nav-link--shop.is-open::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Focus states */
+.faith-header__nav-link:focus-visible {
+  outline: 2px solid #6F8F8A;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT ICONS (Right Column)
+   -------------------------------------------------------------------------- */
+.faith-header__icons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.faith-header__icon-btn,
+.faith-header__icons .header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  color: #31485C;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.faith-header__icon-btn:hover,
+.faith-header__icons .header__icon:hover {
+  color: #6F8F8A;
+  transform: translateY(-1px);
+}
+
+.faith-header__icon-btn:focus-visible,
+.faith-header__icons .header__icon:focus-visible {
+  outline: 2px solid #6F8F8A;
+  outline-offset: 3px;
+}
+
+/* Cart badge override */
+.faith-cart-badge,
+.faith-header-wrapper .cart-count-bubble,
+.cart-count-bubble {
+  position: absolute !important;
+  top: 3px !important;
+  right: 2px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background-color: #557591 !important;
+  color: #FFFFFF !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 3px !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(49, 72, 92, 0.2) !important;
+  z-index: 2 !important;
+}
+
+.cart-count-bubble:empty {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   STICKY HEADER STATES
+   -------------------------------------------------------------------------- */
+.shopify-section-header-sticky .faith-header-wrapper {
+  box-shadow: 0 2px 16px rgba(49, 72, 92, 0.08);
+}
+
+.shopify-section-header-sticky .faith-header {
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+  transition: padding 0.35s ease;
+}
+
+.shopify-section-header-hidden .faith-header-wrapper {
+  transform: translateY(-100%);
+  transition: transform 0.35s ease;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE: Hide Desktop Nav, Show Mobile Controls
+   -------------------------------------------------------------------------- */
+.faith-mobile-menu-trigger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #31485C;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.faith-mobile-menu-trigger:hover {
+  color: #6F8F8A;
+}
+
+@media screen and (max-width: 989px) {
+  .faith-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 1.2rem 1.6rem;
+  }
+
+  .faith-mobile-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .faith-header__logo-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    z-index: 1;
+    max-width: calc(100% - 150px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .faith-header__logo-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .faith-header__logo-img {
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .faith-header__nav {
+    display: none !important;
+  }
+
+  .faith-header__icons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+  }
+
+  .faith-header__wordmark {
+    font-size: 1.7rem;
+  }
+
+  /* Completely remove desktop mega menu from mobile layout to prevent 1200px overflow */
+  .faith-mega-menu {
+    display: none !important;
+  }
+}
+
+/* Phone only: compact header logo — tablet/desktop logo size unchanged */
+@media screen and (max-width: 749px) {
+  .faith-header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .faith-header__logo-img {
+    width: 132px !important;
+    max-width: min(132px, calc(100vw - 160px)) !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHOP MEGA MENU PANEL
+   -------------------------------------------------------------------------- */
+.faith-mega-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  width: 100%;
+  background-color: #F8F4EE;
+  border-top: 1px solid #E4DDD5;
+  border-bottom: 1px solid #E4DDD5;
+  box-shadow: 0 8px 32px rgba(49, 72, 92, 0.09);
+  z-index: 200;
+  overflow: visible;
+
+  /* Hidden state */
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0s linear 0.38s;
+}
+
+.faith-mega-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0s linear 0s;
+}
+
+/* Mega menu outer: full-width strip with centered inner content */
+.faith-mega-menu__inner {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 3.5rem;
+  box-sizing: border-box;
+  min-height: 0;
+  transition: max-width 0.3s ease;
+}
+
+/* Dynamic Mega Menu Reflow States */
+.faith-mega-menu--features-2 .faith-mega-menu__inner {
+  max-width: 1200px;
+}
+
+.faith-mega-menu--features-1 .faith-mega-menu__inner {
+  max-width: 960px;
+}
+
+.faith-mega-menu--features-0 .faith-mega-menu__inner {
+  max-width: 600px;
+  justify-content: center;
+}
+
+/* Mega Menu Text Columns */
+.faith-mega-menu__col {
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 0;
+  padding: 0 2.8rem;
+  box-sizing: border-box;
+}
+
+.faith-mega-menu__col--categories {
+  min-height: 290px;
+}
+
+.faith-mega-menu--features-0 .faith-mega-menu__col {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 280px;
+}
+
+.faith-mega-menu__col:first-child {
+  padding-left: 0;
+}
+
+/* Tiles wrapper — takes all remaining space equally */
+.faith-mega-menu__tiles-area {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1.2rem;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Dividers */
+.faith-mega-menu__divider {
+  width: 1px;
+  background-color: #D8D2C8;
+  align-self: stretch;
+  min-height: 200px;
+  margin: 0;
+}
+
+/* Column Heading */
+.faith-mega-menu__col-title {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.6rem 0;
+  padding: 0;
+}
+
+/* Category link list */
+.faith-mega-menu__link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faith-mega-menu__link-item {
+  display: block;
+}
+
+.faith-mega-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #31485C;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+.faith-mega-menu__link:hover {
+  color: #6F8F8A;
+}
+
+.faith-mega-menu__link:hover .faith-mega-menu__link-text {
+  transform: translateX(3px);
+  transition: transform 0.25s ease;
+}
+
+.faith-mega-menu__link:hover .faith-mega-menu__link-arrow {
+  transform: translateX(5px);
+  color: #6F8F8A;
+}
+
+.faith-mega-menu__link-text {
+  display: inline-block;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.faith-mega-menu__link-arrow {
+  display: inline-block;
+  font-size: 1.4rem;
+  color: #B89A73;
+  opacity: 0.8;
+  transition: transform 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* Explore Column – no arrow for its links */
+.faith-mega-menu__col--explore .faith-mega-menu__link {
+  justify-content: flex-start;
+}
+
+.faith-mega-menu__col--explore .faith-mega-menu__link-text {
+  font-size: 1.4rem;
+}
+
+/* Brand Moment — HORIZONTAL: [leaf] [FAITH-DRIVEN. / PURPOSE-BUILT.] */
+.faith-mega-menu__brand-moment {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 3.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #E4DDD5;
+}
+
+.faith-mega-menu__botanical-icon {
+  flex-shrink: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faith-mega-menu__botanical-icon svg {
+  display: block;
+  width: 34px;
+  height: auto;
+}
+
+.faith-mega-menu__custom-icon {
+  display: block;
+  max-width: 44px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.faith-mega-menu__brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.faith-mega-menu__brand-copy span {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #31485C;
+  line-height: 1.35;
+  display: block;
+  white-space: nowrap;
+}
+
+/* Mega Menu Sublinks - Hidden by default, smooth hover/focus-within reveal */
+.faith-mega-menu__link-item--has-children {
+  position: relative;
+}
+
+.faith-mega-menu__sublink-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  border-left: 1.5px solid rgba(111, 143, 138, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: max-height 0.22s cubic-bezier(0.2, 0, 0, 1),
+              opacity 0.18s ease,
+              transform 0.18s ease,
+              visibility 0.18s ease,
+              margin 0.18s ease;
+}
+
+.faith-mega-menu__link-item--has-children:hover .faith-mega-menu__sublink-list,
+.faith-mega-menu__link-item--has-children:focus-within .faith-mega-menu__sublink-list {
+  max-height: 140px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  margin: 0.2rem 0 0.6rem 0;
+}
+
+.faith-mega-menu__link-item--has-children:hover > .faith-mega-menu__link,
+.faith-mega-menu__link-item--has-children:focus-within > .faith-mega-menu__link {
+  color: #6F8F8A;
+}
+
+.faith-mega-menu__link-item--has-children:hover > .faith-mega-menu__link .faith-mega-menu__link-arrow,
+.faith-mega-menu__link-item--has-children:focus-within > .faith-mega-menu__link .faith-mega-menu__link-arrow {
+  transform: translateX(4px);
+  color: #6F8F8A;
+}
+
+.faith-mega-menu__sublink-item {
+  display: block;
+}
+
+.faith-mega-menu__sublink {
+  display: inline-block;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: rgba(49, 72, 92, 0.75);
+  text-decoration: none;
+  padding: 0.2rem 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.faith-mega-menu__sublink:hover,
+.faith-mega-menu__sublink:focus-visible {
+  color: #6F8F8A;
+  transform: translateX(3px);
+  outline: none;
+}
+
+/* Desktop Gifts Dropdown */
+.faith-header__nav-item--has-dropdown {
+  position: relative;
+}
+
+.faith-gifts-dropdown {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 22rem;
+  background-color: #FAF8F5;
+  border: 1px solid rgba(35, 37, 40, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(35, 37, 40, 0.08), 0 2px 6px rgba(35, 37, 40, 0.03);
+  padding: 1rem 0;
+  z-index: 120;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0, 0, 1), visibility 0.25s ease;
+}
+
+.faith-gifts-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -1.2rem;
+  left: 0;
+  right: 0;
+  height: 1.2rem;
+}
+
+.faith-gifts-dropdown.is-open,
+.faith-header__nav-item--has-dropdown:hover .faith-gifts-dropdown,
+.faith-header__nav-item--has-dropdown:focus-within .faith-gifts-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.faith-gifts-dropdown__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faith-gifts-dropdown__item {
+  display: block;
+}
+
+.faith-gifts-dropdown__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.8rem;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #31485C;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.faith-gifts-dropdown__link:hover {
+  color: #6F8F8A;
+  background-color: rgba(111, 143, 138, 0.06);
+  padding-left: 2.1rem;
+}
+
+.faith-gifts-dropdown__item--all .faith-gifts-dropdown__link {
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: #31485C;
+}
+
+.faith-gifts-dropdown__item--all .faith-gifts-dropdown__link:hover {
+  color: #6F8F8A;
+}
+
+.faith-gifts-dropdown__arrow {
+  font-size: 1.3rem;
+  color: #B89A73;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.faith-gifts-dropdown__link:hover .faith-gifts-dropdown__arrow {
+  transform: translateX(3px);
+  color: #6F8F8A;
+}
+
+.faith-gifts-dropdown__divider {
+  height: 1px;
+  background-color: rgba(49, 72, 92, 0.08);
+  margin: 0.6rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   MEGA MENU - FEATURED TILES
+   Root cause fix: each tile is flex child of tiles-area, gets equal width
+   -------------------------------------------------------------------------- */
+.faith-mega-tile {
+  flex: 1 1 0;         /* each tile fills equal share of tiles-area */
+  min-width: 0;        /* prevent flex overflow */
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.faith-mega-tile__img-link {
+  display: block;
+  flex: 1 1 auto;
+  overflow: hidden;
+  position: relative;
+  min-height: 240px;
+}
+
+.faith-mega-tile__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+}
+
+.faith-mega-tile:hover .faith-mega-tile__img {
+  transform: scale(1.04);
+}
+
+/* CTA button sits below the image, not absolutely positioned */
+.faith-mega-tile__cta {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.faith-mega-tile__btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  background-color: #F8F4EE;
+  color: #31485C;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(49, 72, 92, 0.18);
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.faith-mega-tile__btn:hover {
+  background-color: #31485C;
+  color: #F8F4EE;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE DRAWER
+   -------------------------------------------------------------------------- */
+.faith-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  pointer-events: none;
+}
+
+.faith-mobile-drawer.is-open {
+  pointer-events: auto;
+}
+
+.faith-mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(49, 72, 92, 0.35);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.faith-mobile-drawer.is-open .faith-mobile-drawer__backdrop {
+  opacity: 1;
+}
+
+.faith-mobile-drawer__panel {
+  position: relative;
+  width: 340px;
+  max-width: 90vw;
+  height: 100%;
+  background-color: #F8F4EE;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(-100%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 4px 0 24px rgba(49, 72, 92, 0.12);
+}
+
+.faith-mobile-drawer.is-open .faith-mobile-drawer__panel {
+  transform: translateX(0);
+}
+
+/* Drawer Header (Top Row) */
+.faith-mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.8rem 2rem;
+  border-bottom: 1px solid #E4DDD5;
+  flex-shrink: 0;
+}
+
+.faith-mobile-drawer__header--submenu {
+  background-color: #F8F4EE;
+}
+
+.faith-mobile-drawer__close-btn,
+.faith-mobile-drawer__back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #31485C;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.faith-mobile-drawer__close-btn:hover,
+.faith-mobile-drawer__back-btn:hover {
+  color: #6F8F8A;
+}
+
+.faith-mobile-drawer__back-title {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #31485C;
+  letter-spacing: 0.02em;
+}
+
+.faith-mobile-drawer__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faith-mobile-drawer__action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  color: #31485C;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.faith-mobile-drawer__action-link:hover {
+  color: #6F8F8A;
+}
+
+.faith-mobile-drawer__cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #6F8F8A;
+  color: #F8F4EE;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* Drawer Views */
+.faith-mobile-drawer__view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: #F8F4EE;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.faith-mobile-drawer__view--primary {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.faith-mobile-drawer__view--primary.is-hidden {
+  transform: translateX(-40px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faith-mobile-drawer__view--submenu {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faith-mobile-drawer__view--submenu.is-visible {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer Navigation */
+.faith-mobile-drawer__nav {
+  flex: 1;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.faith-mobile-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faith-mobile-drawer__item {
+  display: block;
+  border-bottom: 1px solid #ECEAE5;
+}
+
+.faith-mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 2rem;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #31485C;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.faith-mobile-drawer__link:hover {
+  color: #6F8F8A;
+  background-color: rgba(111, 143, 138, 0.04);
+}
+
+.faith-mobile-drawer__link--btn {
+  font-family: inherit;
+}
+
+.faith-mobile-drawer__link--sub {
+  font-size: 1.5rem;
+  color: #31485C;
+}
+
+.faith-mobile-drawer__icon-plus {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #31485C;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.faith-mobile-drawer__arrow {
+  font-size: 1.5rem;
+  color: #6F8F8A;
+  opacity: 0.8;
+}
+
+/* Mobile Drawer Accordions & Nested Sublists */
+.faith-mobile-drawer__accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.faith-mobile-drawer__link--parent {
+  flex: 1;
+  padding-right: 0;
+}
+
+.faith-mobile-drawer__accordion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #31485C;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.faith-mobile-drawer__accordion-toggle:hover {
+  color: #6F8F8A;
+}
+
+.faith-mobile-drawer__item--accordion.is-expanded .faith-mobile-drawer__accordion-toggle {
+  transform: rotate(45deg);
+}
+
+.faith-mobile-drawer__sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 1rem 3rem;
+  display: none;
+  border-left: 2px solid rgba(111, 143, 138, 0.2);
+  margin-left: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.faith-mobile-drawer__item--accordion.is-expanded .faith-mobile-drawer__sublist {
+  display: block;
+}
+
+.faith-mobile-drawer__subitem {
+  display: block;
+}
+
+.faith-mobile-drawer__sublink {
+  display: block;
+  padding: 0.8rem 1rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: rgba(49, 72, 92, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.faith-mobile-drawer__sublink:hover {
+  color: #6F8F8A;
+  transform: translateX(4px);
+}
+
+.faith-mobile-drawer__item--featured .faith-mobile-drawer__link {
+  font-weight: 600;
+}
+
+/* Drawer Footer */
+.faith-mobile-drawer__footer {
+  padding: 2rem;
+  border-top: 1px solid #E4DDD5;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.faith-mobile-drawer__botanical {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.faith-mobile-drawer__tagline {
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #6F8F8A;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .faith-mega-menu,
+  .faith-mobile-drawer__panel,
+  .faith-mobile-drawer__view,
+  .faith-mobile-drawer__backdrop,
+  .faith-header__nav-link::after,
+  .faith-mega-tile__img,
+  .faith-mega-tile__btn {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ANNOUNCEMENT BAR - Slim Premium Override via color-scheme-4
+   -------------------------------------------------------------------------- */
+.color-scheme-4.gradient.utility-bar {
+  background: #31485C;
+  color: #F3EEE6;
+}
+
+.color-scheme-4 .announcement-bar__message {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F3EEE6;
+}
+
+/* Slim the bar height */
+.utility-bar {
+  padding-top: 0.8rem !important;
+  padding-bottom: 0.8rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   END HEADER SYSTEM
+   -------------------------------------------------------------------------- */
+
+/* Global Typography & Micro-refinements */
+
+.faith-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--faith-gold);
+  margin-bottom: 0.8rem;
+}
+
+.faith-eyebrow-badge {
+  background: var(--faith-gold-light);
+  color: var(--faith-gold);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+.faith-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.faith-section-header.text-left {
+  text-align: left;
+  margin-left: 0;
+}
+
+.faith-section-title {
+  font-size: calc(var(--font-heading-scale) * 2.8rem);
+  color: var(--faith-charcoal);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.01em;
+}
+
+.faith-section-subtitle {
+  font-size: 1.6rem;
+  color: var(--faith-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Global Width Optimization - Prevents Excessive Desktop Side Gaps */
+.section-faith-hero .page-width,
+.section-faith-category .page-width,
+.section-faith-best-sellers .page-width,
+.section-faith-values .page-width,
+.section-featured-look .page-width,
+.section-faith-story .page-width,
+.section-faith-testimonials .page-width,
+.section-faith-gift-guide .page-width,
+.faith-footer-wrapper .page-width {
+  max-width: 1440px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .section-faith-hero .page-width,
+  .section-faith-category .page-width,
+  .section-faith-best-sellers .page-width,
+  .section-faith-values .page-width,
+  .section-featured-look .page-width,
+  .section-faith-story .page-width,
+  .section-faith-testimonials .page-width,
+  .section-faith-gift-guide .page-width,
+  .faith-footer-wrapper .page-width {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* ==========================================================================
+   1. HERO BANNER (APPROVED MOCKUP REPLICATION)
+   ========================================================================== */
+.faith-hero-mockup {
+  position: relative;
+  background-color: #FAF6F1;
+  background-image: linear-gradient(180deg, #C4D5E5 0%, #C4D5E5 520px, #FAF6F1 520px, #FAF6F1 100%);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-hero-mockup {
+    background-image: radial-gradient(circle at 10% 50%, #BDD1E3 0%, #C7D8E7 42%, #FAF6F1 42.1%, #FAF6F1 100%);
+    min-height: 640px;
+    display: flex;
+    align-items: stretch;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-hero-mockup {
+    background-image: radial-gradient(ellipse 70% 120% at 0% 50%, #C0D3E5 0%, #C8D9E8 52%, #FAF6F1 52.1%, #FAF6F1 100%);
+    min-height: 700px;
+  }
+}
+
+.faith-hero-mockup__wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  width: 100%;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+/* ==========================================================================
+   1. HERO FULL BANNER (CLEAN FULL-BLEED BANNER WITH BUTTON HOVER EFFECTS)
+   ========================================================================== */
+.faith-hero-full-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: #BECFE1;
+  min-height: 560px;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-hero-full-banner {
+    min-height: clamp(640px, 48vw, 840px);
+  }
+}
+
+.faith-hero-full-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.faith-hero-full-banner__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.faith-hero-full-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.faith-hero-full-banner__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-hero-full-banner__container {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.faith-hero-full-banner__content {
+  max-width: 540px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-hero-full-banner {
+    min-height: 540px;
+    align-items: flex-start;
+  }
+  .faith-hero-full-banner__container {
+    padding-top: 2.4rem;
+    padding-bottom: 2.8rem;
+    box-sizing: border-box;
+  }
+  .faith-hero-full-banner__content {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .faith-hero-full-banner__brandmark {
+    margin-bottom: 1rem;
+  }
+  .faith-hero-full-banner__headline {
+    font-size: 2.6rem;
+    line-height: 1.05;
+    margin-bottom: 0;
+    max-width: 220px;
+  }
+  .faith-hero-full-banner__subtext {
+    display: none !important;
+  }
+  .faith-hero-full-banner__actions {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 1.1rem;
+    margin-top: 16rem;
+  }
+  .faith-hero-full-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    min-height: 50px;
+    padding: 0 0.6rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.faith-hero-full-banner__content--center {
+  margin: 0 auto;
+  text-align: center;
+  align-items: center;
+}
+
+.faith-hero-full-banner__brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+  color: #1A1D20;
+}
+
+.faith-hero-full-banner__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faith-hero-full-banner__logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.faith-hero-full-banner__headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 3.6rem;
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0 0 2rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-hero-full-banner__headline {
+    font-size: 5rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-hero-full-banner__headline {
+    font-size: 6rem;
+  }
+}
+
+.faith-hero-full-banner__headline-dark {
+  color: #1A1D20;
+  display: block;
+}
+
+.faith-hero-full-banner__headline-muted {
+  color: #6E8270;
+  display: block;
+}
+
+.faith-hero-full-banner__subtext {
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: #353B42;
+  margin: 0 0 3.2rem 0;
+  max-width: 440px;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.faith-hero-full-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+
+/* Button Styling & Signature Liquid Fill Hover System */
+.faith-hero-full-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.35rem 2.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 100%;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.faith-hero-full-btn:focus-visible {
+  outline: 2px solid #557591;
+  outline-offset: 3px;
+}
+
+.faith-hero-full-btn:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+.faith-hero-full-btn--primary {
+  background-color: #557591;
+  color: #FFFFFF !important;
+  border: 1px solid #557591;
+  box-shadow: 0 4px 14px rgba(85, 117, 145, 0.20);
+}
+
+.faith-hero-full-btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #3C5975;
+  transform: translateY(100%);
+  transform-origin: bottom center;
+  transition: transform 0.48s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.faith-hero-full-btn--primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.faith-hero-full-btn--primary:hover::before {
+  transform: translateY(0);
+}
+
+.faith-hero-full-btn--primary:hover::after {
+  opacity: 1;
+  transform: rotate(25deg) translate(280px, -20px);
+  transition: transform 0.75s var(--faith-ease), opacity 0.4s ease;
+}
+
+.faith-hero-full-btn--primary:hover {
+  transform: translateY(-2px);
+  border-color: #3C5975;
+  box-shadow: 0 8px 24px rgba(60, 89, 117, 0.32);
+  color: #FFFFFF !important;
+}
+
+.faith-hero-full-btn--secondary {
+  background-color: transparent;
+  color: #1A1D20 !important;
+  border: 1px solid #48525A;
+}
+
+.faith-hero-full-btn--secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FFFFFF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.faith-hero-full-btn--secondary:hover::before {
+  transform: scaleX(1);
+}
+
+.faith-hero-full-btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: #1A1D20;
+  color: #1A1D20 !important;
+  box-shadow: 0 6px 18px rgba(26, 29, 32, 0.10);
+}
+
+/* ==========================================================================
+   2. CATEGORY CARDS GRID (SHOP BY LIFE / EXACT GOLDEN BAR MOCKUP)
+   ========================================================================== */
+.faith-shop-by-life {
+  background-color: #FAF6F1;
+}
+
+.faith-shop-by-life__header {
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+.faith-shop-by-life__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #555A60;
+  margin: 0;
+}
+
+.faith-shop-by-life__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-shop-by-life__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.8rem;
+  }
+}
+
+.faith-sbl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+  box-shadow: 0 4px 14px rgba(35, 37, 40, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.faith-sbl-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 37, 40, 0.10);
+  border-color: rgba(35, 37, 40, 0.18);
+}
+
+.faith-sbl-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  background: #EDE7DF;
+}
+
+.faith-sbl-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-sbl-card:hover .faith-sbl-card__img {
+  transform: scale(1.05);
+}
+
+.faith-sbl-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EDE7DF;
+  color: #798E9E;
+}
+
+.faith-sbl-card__bar {
+  background-color: var(--sbl-bar-bg, #EFE3D5);
+  padding: 1.35rem 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(35, 37, 40, 0.06);
+  transition: background-color 0.25s ease;
+}
+
+.faith-sbl-card:hover .faith-sbl-card__bar {
+  background-color: #E8DCCB;
+}
+
+.faith-sbl-card__label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sbl-bar-text, #232528);
+  margin: 0;
+}
+
+.faith-sbl-card__arrow {
+  color: var(--sbl-bar-text, #232528);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-sbl-card:hover .faith-sbl-card__arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   2.5 BEST SELLERS (EXACT APPROVED MOCKUP WITH CONTINUOUS DIVIDING LINE)
+   ========================================================================== */
+.faith-best-sellers {
+  background-color: #FAF6F1;
+}
+
+.faith-best-sellers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 3.2rem;
+}
+
+.faith-best-sellers__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #1A1D20;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-best-sellers__title {
+    font-size: 2.8rem;
+  }
+}
+
+.faith-best-sellers__line {
+  flex: 1;
+  height: 1px;
+  background: rgba(35, 37, 40, 0.18);
+  min-width: 30px;
+  margin: 0 1rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-best-sellers__line {
+    margin: 0 2rem;
+  }
+}
+
+.faith-best-sellers__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1E2226;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.faith-best-sellers__view-all:hover {
+  color: #557591;
+}
+
+.faith-best-sellers__view-all svg {
+  transition: transform 0.25s ease;
+}
+
+.faith-best-sellers__view-all:hover svg {
+  transform: translateX(4px);
+}
+
+.faith-best-sellers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-best-sellers__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.2rem;
+  }
+}
+
+.faith-prod-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-prod-card:hover {
+  transform: translateY(-4px);
+}
+
+.faith-prod-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  background: #F5EFEB;
+  border-radius: 4px;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+}
+
+.faith-prod-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-prod-card:hover .faith-prod-card__img {
+  transform: scale(1.04);
+}
+
+.faith-prod-card__img--hover {
+  opacity: 0;
+}
+
+.faith-prod-card:hover .faith-prod-card__img--hover {
+  opacity: 1;
+}
+
+.faith-prod-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EDE7DF;
+  color: #798E9E;
+}
+
+.faith-prod-card__info {
+  padding: 1.4rem 0.4rem 0 0.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.faith-prod-card__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.faith-prod-card__price {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #555A60;
+  margin: 0;
+}
+
+.faith-prod-card__compare-price {
+  font-size: 1.25rem;
+  color: #8E959E;
+  margin-left: 6px;
+  text-decoration: line-through;
+}
+
+/* ==========================================================================
+   3. MORE THAN CHRISTIAN APPAREL (EXACT APPROVED MOCKUP WITH VERTICAL DIVIDERS)
+   ========================================================================== */
+.faith-editorial-values {
+  background-color: #C4D5E5;
+  color: #1A1D20;
+}
+
+.faith-editorial-values__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-editorial-values__container {
+    grid-template-columns: 1.15fr 1.85fr;
+    gap: 3.5rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.faith-editorial-values__main {
+  max-width: 440px;
+}
+
+.faith-editorial-values__heading {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  line-height: 1.12;
+  font-weight: 500;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-editorial-values__heading {
+    font-size: 3.4rem;
+  }
+}
+
+.faith-editorial-values__subtext {
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: #353B42;
+  margin: 1.6rem 0 0 0;
+  max-width: 380px;
+}
+
+.faith-editorial-values__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-editorial-values__pillars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    align-items: start;
+  }
+}
+
+.faith-editorial-pillar {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.8rem;
+}
+
+.faith-editorial-pillar:first-child {
+  padding-left: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-editorial-pillar--divider {
+    border-left: 1px solid rgba(26, 29, 32, 0.22);
+    padding-left: 2.4rem;
+    padding-right: 1.8rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .faith-editorial-pillar {
+    padding: 1.4rem 0;
+    border-top: 1px solid rgba(26, 29, 32, 0.12);
+  }
+  .faith-editorial-pillar:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.faith-editorial-pillar__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  margin: 0 0 0.8rem 0;
+}
+
+.faith-editorial-pillar__desc {
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: #353B42;
+  margin: 0;
+}
+
+/* ==========================================================================
+   3b. DONATION STATEMENT — restrained mission strip after brand values
+   ========================================================================== */
+.faith-donation-statement {
+  width: 100%;
+  color: #1A1D20;
+}
+
+.faith-donation-statement__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-donation-statement__inner {
+    padding: 0 3rem;
+  }
+}
+
+.faith-donation-statement__eyebrow {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4A5560;
+  margin: 0 0 1rem 0;
+}
+
+.faith-donation-statement__text {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 1.55rem;
+  line-height: 1.55;
+  font-weight: 400;
+  color: #1A1D20;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-donation-statement__text {
+    font-size: 1.7rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .faith-donation-statement__inner {
+    padding: 0 1.5rem;
+  }
+
+  .faith-donation-statement__text {
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+}
+
+/* ==========================================================================
+   4. THE MESSAGE BEHIND THE DESIGN + COMPLETE THE LOOK (APPROVED MOCKUP)
+   ========================================================================== */
+.faith-featured-look {
+  background-color: #FAF6F1;
+}
+
+.faith-featured-look__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-featured-look__container {
+    grid-template-columns: 1.05fr 2.4fr 1.35fr;
+    gap: 3.2rem;
+  }
+}
+
+/* Left: Story Col */
+.faith-featured-look__story-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.faith-featured-look__headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.6rem;
+  line-height: 1.16;
+  font-weight: 500;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-featured-look__headline {
+    font-size: 3rem;
+  }
+}
+
+.faith-featured-look__desc {
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: #383D42;
+  margin: 0 0 2.4rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.faith-featured-look__desc p {
+  margin: 0;
+}
+
+.faith-featured-look__btn-shop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #557591;
+  color: #FFFFFF !important;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.35rem 2.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease;
+  box-shadow: 0 4px 14px rgba(85, 117, 145, 0.20);
+  border: 1px solid #557591;
+  will-change: transform, box-shadow;
+}
+
+.faith-featured-look__btn-shop:focus-visible {
+  outline: 2px solid #557591;
+  outline-offset: 3px;
+}
+
+.faith-featured-look__btn-shop:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+.faith-featured-look__btn-shop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #3C5975;
+  transform: translateY(100%);
+  transform-origin: bottom center;
+  transition: transform 0.48s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.faith-featured-look__btn-shop::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.faith-featured-look__btn-shop:hover::before {
+  transform: translateY(0);
+}
+
+.faith-featured-look__btn-shop:hover::after {
+  opacity: 1;
+  transform: rotate(25deg) translate(280px, -20px);
+  transition: transform 0.75s var(--faith-ease), opacity 0.4s ease;
+}
+
+.faith-featured-look__btn-shop:hover {
+  transform: translateY(-2px);
+  border-color: #3C5975;
+  box-shadow: 0 8px 24px rgba(60, 89, 117, 0.32);
+  color: #FFFFFF !important;
+}
+
+/* Center: Dual Garments */
+.faith-featured-look__garments-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.faith-garment-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.32;
+  background: #EDE7DF;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+  box-shadow: 0 4px 14px rgba(35, 37, 40, 0.04);
+  display: block;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.faith-garment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 37, 40, 0.10);
+}
+
+.faith-garment-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-garment-card:hover .faith-garment-card__img {
+  transform: scale(1.04);
+}
+
+.faith-garment-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #798E9E;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+/* Right: Cross-sell Col */
+.faith-featured-look__cross-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.faith-featured-look__cross-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555A60;
+  margin: 0 0 2rem 0;
+}
+
+.faith-cross-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.faith-cross-item {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.4rem 0;
+  border-radius: 4px;
+  background: transparent;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-cross-item:hover {
+  transform: translateX(4px);
+}
+
+.faith-cross-item__thumb {
+  width: 135px;
+  height: 110px;
+  min-width: 135px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #F4ECE3;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+}
+
+.faith-cross-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.faith-cross-item:hover .faith-cross-item__thumb img {
+  transform: scale(1.06);
+}
+
+.faith-cross-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.faith-cross-item__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.faith-cross-item__price {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #555A60;
+}
+
+/* ==========================================================================
+   6. OUR STORY EDITORIAL - COMPACT 50/50 EDITORIAL SPLIT
+   Controlled media height + tightened content rhythm (couple image crop).
+   ========================================================================== */
+.faith-our-story,
+.faith-our-story-banner {
+  width: 100%;
+  overflow: hidden;
+  background-color: #E5D2C3;
+  position: relative;
+}
+
+.faith-our-story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  min-height: auto;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-our-story__grid {
+    grid-template-columns: 44% 56%;
+    height: clamp(580px, 68vh, 680px);
+    max-height: 680px;
+    min-height: 0;
+    align-items: stretch;
+  }
+}
+
+@media screen and (min-width: 1400px) {
+  .faith-our-story__grid {
+    grid-template-columns: 42% 58%;
+    height: clamp(620px, 64vh, 700px);
+    max-height: 700px;
+  }
+}
+
+/* Left Content Column */
+.faith-our-story__content-col {
+  background-color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 3.2rem 2rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .faith-our-story__content-col {
+    padding: 3.6rem clamp(2.4rem, 5vw, 4rem);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-our-story__content-col {
+    padding: 3.25rem clamp(2.4rem, 4vw, 4.75rem) 3.25rem clamp(2.6rem, 5vw, 6rem);
+    min-height: 0;
+  }
+}
+
+.faith-our-story__content-wrap,
+.faith-our-story-banner__content {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading: Editorial Serif, Large, Uppercase, 2 lines */
+.faith-our-story__heading,
+.faith-our-story-banner__headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.85rem;
+  line-height: 1.06;
+  font-weight: 400;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.35rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-our-story__heading,
+  .faith-our-story-banner__headline {
+    font-size: 3.45rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-our-story__heading,
+  .faith-our-story-banner__headline {
+    font-size: 3.85rem;
+  }
+}
+
+/* Body Copy */
+.faith-our-story__body,
+.faith-our-story-banner__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.58;
+  color: #2D3136;
+  font-weight: 400;
+  margin: 0 0 2.15rem 0;
+  max-width: 430px;
+}
+
+/* Bottom Action Row (Statements on Left + Button on Right) */
+.faith-our-story__action-row,
+.faith-our-story-banner__bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Supporting Statements (3 stacked lines) */
+.faith-our-story__statements,
+.faith-our-story-banner__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.faith-our-story__statement-line {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  line-height: 1.4;
+  display: block;
+}
+
+/* Button: Outline, Transparent BG, Thin Muted Border, Uppercase */
+.faith-our-story__btn-wrap {
+  flex-shrink: 0;
+}
+
+.faith-our-story__btn,
+.faith-our-story-banner__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #1A1D20 !important;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  border-radius: 2px;
+  border: 1px solid #1A1D20;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease;
+  white-space: nowrap;
+  will-change: transform, box-shadow;
+}
+
+.faith-our-story__btn:focus-visible,
+.faith-our-story-banner__btn:focus-visible {
+  outline: 2px solid #1A1D20;
+  outline-offset: 3px;
+}
+
+.faith-our-story__btn:active,
+.faith-our-story-banner__btn:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+.faith-our-story__btn::before,
+.faith-our-story-banner__btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FFFFFF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.faith-our-story__btn:hover::before,
+.faith-our-story-banner__btn:hover::before {
+  transform: scaleX(1);
+}
+
+.faith-our-story__btn:hover,
+.faith-our-story-banner__btn:hover {
+  border-color: #1A1D20;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(26, 29, 32, 0.10);
+  color: #1A1D20 !important;
+}
+
+/* Right Media Column: controlled crop frame (not natural image height) */
+.faith-our-story__media-col {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  /* Mobile: short landscape-ish crop, still tall enough for shirt type */
+  height: clamp(300px, 88vw, 380px);
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .faith-our-story__media-col {
+    height: clamp(360px, 52vw, 440px);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-our-story__media-col {
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+  }
+}
+
+.faith-our-story__media-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.faith-our-story__img,
+.faith-our-story-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep both faces + shirt messages; crop excess lower body */
+  object-position: center 26%;
+  display: block;
+}
+
+@media screen and (max-width: 989px) {
+  .faith-our-story__img,
+  .faith-our-story-banner__img {
+    object-position: center 30%;
+  }
+}
+
+/* Mobile Stacking Behavior:
+   1. Heading
+   2. Body copy
+   3. Supporting statements
+   4. Read Our Story button
+   5. Story image
+*/
+@media screen and (max-width: 749px) {
+  .faith-our-story__content-col {
+    padding: 2.6rem 1.75rem 2.35rem;
+  }
+
+  .faith-our-story__action-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+  .faith-our-story__btn-wrap {
+    width: 100%;
+  }
+  .faith-our-story__btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   7. DUAL EDITORIAL & GIFT (KIND WORDS TESTIMONIAL + GIFT GUIDE CARD)
+   ========================================================================== */
+.faith-dual-feature {
+  background-color: #FAF6F1;
+}
+
+.faith-dual-feature__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-dual-feature__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8rem;
+    padding: 0 3rem;
+  }
+}
+
+.faith-dual-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: #F4EBE2;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+  box-shadow: 0 4px 16px rgba(35, 37, 40, 0.04);
+  position: relative;
+}
+
+@media screen and (min-width: 600px) {
+  .faith-dual-card {
+    min-height: 380px;
+    align-items: stretch;
+  }
+  
+  .faith-dual-card--gift {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+/* Testimonial Carousel Container & Slides */
+.faith-test-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.faith-test-carousel__slides {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
+.faith-test-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
+  z-index: 1;
+}
+
+@media screen and (min-width: 600px) {
+  .faith-test-slide {
+    grid-template-columns: 1fr 1.25fr;
+    height: 100%;
+  }
+}
+
+.faith-test-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.faith-dual-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  overflow: hidden;
+  background: #E8DACF;
+}
+
+.faith-dual-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-dual-card:hover .faith-dual-card__img {
+  transform: scale(1.03);
+}
+
+.faith-dual-card__content {
+  padding: 3.5rem 2.8rem 5.5rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.faith-dual-card__content--gift {
+  padding: 3.5rem 2.8rem;
+}
+
+.faith-dual-card__eyebrow {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555A60;
+  margin-bottom: 1.4rem;
+  display: block;
+}
+
+.faith-dual-card__quote-icon {
+  margin-bottom: 1.2rem;
+  line-height: 1;
+}
+
+.faith-dual-card__quote {
+  font-family: inherit;
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: #232528;
+  margin: 0 0 2rem 0;
+  font-style: normal;
+}
+
+.faith-dual-card__author {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  margin-bottom: 0;
+}
+
+/* Carousel Bottom Controls (Dots + Arrows) */
+.faith-test-carousel__controls {
+  position: absolute;
+  bottom: 2.2rem;
+  right: 2.8rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 10;
+}
+
+.faith-test-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.faith-dual-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(35, 37, 40, 0.25);
+  display: inline-block;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.faith-dual-dot:hover {
+  background: rgba(35, 37, 40, 0.55);
+}
+
+.faith-dual-dot--active {
+  background: #232528 !important;
+  width: 8px;
+  height: 8px;
+}
+
+.faith-test-carousel__arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faith-test-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(35, 37, 40, 0.22);
+  background: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A1D20;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.faith-test-arrow:hover {
+  background: #FFFFFF;
+  border-color: #1A1D20;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.faith-dual-card__headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.6rem;
+  line-height: 1.16;
+  font-weight: 500;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-dual-card__headline {
+    font-size: 3rem;
+  }
+}
+
+.faith-dual-card__subtext {
+  font-size: 1.45rem;
+  line-height: 1.6;
+  color: #353B42;
+  margin: 0 0 2.4rem 0;
+}
+
+.faith-dual-card__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #6E887E;
+  color: #FFFFFF !important;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.3rem 2.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease;
+  border: 1px solid #6E887E;
+  align-self: flex-start;
+  box-shadow: 0 4px 14px rgba(110, 136, 126, 0.20);
+  will-change: transform, box-shadow;
+}
+
+.faith-dual-card__btn:focus-visible {
+  outline: 2px solid #6E887E;
+  outline-offset: 3px;
+}
+
+.faith-dual-card__btn:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+.faith-dual-card__btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #556F66;
+  transform: translateY(100%);
+  transform-origin: bottom center;
+  transition: transform 0.48s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.faith-dual-card__btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.faith-dual-card__btn:hover::before {
+  transform: translateY(0);
+}
+
+.faith-dual-card__btn:hover::after {
+  opacity: 1;
+  transform: rotate(25deg) translate(280px, -20px);
+  transition: transform 0.75s var(--faith-ease), opacity 0.4s ease;
+}
+
+.faith-dual-card__btn:hover {
+  transform: translateY(-2px);
+  border-color: #556F66;
+  box-shadow: 0 8px 24px rgba(85, 111, 102, 0.32);
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   7. CUSTOMER TESTIMONIALS (FEATURED + STACK)
+   ========================================================================== */
+.faith-testimonials {
+  background-color: #FAF6F1;
+}
+
+.faith-testimonials__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.faith-testimonials__eyebrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #697077;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.faith-testimonials__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-testimonials__title {
+    font-size: 3.2rem;
+  }
+}
+
+.faith-testimonials__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-testimonials__layout {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.faith-testimonial-card {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 2.4rem;
+  border: 1px solid rgba(35, 37, 40, 0.08);
+  box-shadow: 0 4px 16px rgba(35, 37, 40, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.faith-testimonial-card--featured {
+  padding: 3.5rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(35, 37, 40, 0.10);
+  box-shadow: 0 8px 24px rgba(35, 37, 40, 0.05);
+}
+
+.faith-testimonial-card__stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 1.6rem;
+}
+
+.faith-testimonial-card__quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  color: #232528;
+  margin: 0 0 2rem 0;
+  font-style: italic;
+}
+
+.faith-testimonial-card__quote--featured {
+  font-size: 2rem;
+  line-height: 1.6;
+}
+
+.faith-testimonials__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.faith-testimonial-card__author-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(35, 37, 40, 0.06);
+  padding-top: 1.2rem;
+}
+
+.faith-testimonial-card__author {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1A1D20;
+}
+
+.faith-testimonial-card__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.2rem;
+  color: #386A46;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. CURATED GIFTS SECTION
+   ========================================================================== */
+.faith-gifts {
+  background-color: #F3EFE9;
+}
+
+.faith-gifts__header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.faith-gifts__eyebrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #697077;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.faith-gifts__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  color: #1A1D20;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-gifts__title {
+    font-size: 3.4rem;
+  }
+}
+
+.faith-gifts__subtitle {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #555A60;
+  margin: 0;
+}
+
+.faith-gifts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-gifts__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.2rem;
+  }
+}
+
+.faith-gift-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faith-gift-card:hover {
+  transform: translateY(-4px);
+}
+
+.faith-gift-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  background: #EAE5DD;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 37, 40, 0.06);
+}
+
+.faith-gift-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.faith-gift-card:hover .faith-gift-card__img {
+  transform: scale(1.04);
+}
+
+.faith-gift-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #798E9E;
+  font-size: 1.3rem;
+}
+
+.faith-gift-card__info {
+  padding: 1.2rem 0.2rem 0 0.2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.faith-gift-card__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1A1D20;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.faith-gift-card__price {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #555A60;
+}
+
+.faith-gifts__footer {
+  text-align: center;
+  margin-top: 3.5rem;
+}
+
+.faith-gifts__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background-color: #557591;
+  color: #FFFFFF !important;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.3rem 3rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(85, 117, 145, 0.20);
+}
+
+.faith-gifts__btn:hover {
+  background-color: #46637D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(85, 117, 145, 0.30);
+}
+
+/* ==========================================================================
+   9. FAITH REAL APPAREL PREMIUM 4-COLUMN FOOTER SYSTEM
+   Muted Slate Blue Palette (#2B3846) + Polished Micro-Interactions
+   ========================================================================== */
+.faith-footer-wrapper {
+  background-color: #2B3846 !important;
+  color: #F0F4F8 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Top Newsletter Band */
+.faith-footer-newsletter {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 4rem;
+  margin-bottom: 4.5rem;
+}
+
+.faith-footer-newsletter__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-footer-newsletter__container {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.faith-footer-newsletter__eyebrow {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C48A57;
+  margin-bottom: 0.8rem;
+}
+
+.faith-footer-newsletter__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin: 0 0 0.8rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-footer-newsletter__title {
+    font-size: 3rem;
+  }
+}
+
+.faith-footer-newsletter__subtext {
+  font-size: 1.45rem;
+  line-height: 1.6;
+  color: #CAD5DF;
+  margin: 0;
+  max-width: 520px;
+}
+
+/* Newsletter Input Form */
+.faith-newsletter-form__field {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.3s var(--faith-ease);
+}
+
+.faith-newsletter-form__field:focus-within {
+  background-color: rgba(255, 255, 255, 0.10);
+  border-color: #C48A57;
+  box-shadow: 0 0 0 2px rgba(196, 138, 87, 0.20);
+}
+
+.faith-newsletter-form__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 1.4rem 1.8rem;
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  outline: none;
+}
+
+.faith-newsletter-form__input::placeholder {
+  color: #9AA8B6;
+}
+
+.faith-newsletter-form__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #557591;
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 1.4rem 2.4rem;
+  cursor: pointer;
+  transition: all 0.3s var(--faith-ease);
+}
+
+.faith-newsletter-form__submit:hover {
+  background-color: #3C5975;
+}
+
+.faith-newsletter-form__submit svg {
+  transition: transform 0.3s var(--faith-ease);
+}
+
+.faith-newsletter-form__submit:hover svg {
+  transform: translateX(3px);
+}
+
+.faith-newsletter-form__error {
+  display: block;
+  color: #FF7B7B;
+  font-size: 1.25rem;
+  margin-top: 0.8rem;
+}
+
+.faith-newsletter-form__success {
+  color: #92DEB0;
+  font-size: 1.35rem;
+  margin-top: 0.8rem;
+}
+
+/* 4-Column Main Grid */
+.faith-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.8rem;
+  padding-bottom: 4.5rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-footer-grid {
+    grid-template-columns: 1.8fr 1fr 1.25fr 1.35fr;
+    gap: 3.5rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .faith-footer-grid {
+    grid-template-columns: 2.2fr 1fr 1.3fr 1.4fr;
+    gap: 5rem;
+  }
+}
+
+/* Column 1: Brand */
+.faith-footer-brand__logo-link {
+  display: inline-block;
+  max-width: 100%;
+  margin: 2.4rem 0 0 0;
+  line-height: 0;
+}
+
+.faith-footer-brand__logo {
+  display: block;
+  width: var(--faith-footer-logo-width, 160px);
+  max-width: 100%;
+  height: auto;
+}
+
+.faith-footer-brand__name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0 0 1.4rem 0;
+}
+
+.faith-footer-brand__desc {
+  font-size: 1.4rem;
+  line-height: 1.65;
+  color: #CAD5DF;
+  margin: 0 0 1.6rem 0;
+  max-width: 480px;
+}
+
+.faith-footer-brand__tagline {
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #C48A57;
+  margin: 0;
+}
+
+/* Navigation Columns */
+.faith-footer-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0 0 1.8rem 0;
+}
+
+.faith-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.faith-footer-link {
+  position: relative;
+  display: inline-block;
+  color: #CAD5DF;
+  text-decoration: none;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  transition: color 0.25s var(--faith-ease), transform 0.25s var(--faith-ease);
+}
+
+.faith-footer-link:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.faith-footer-email-link {
+  color: #E2ECF3 !important;
+  font-weight: 500;
+  border-bottom: 1px dashed rgba(226, 236, 243, 0.4);
+}
+
+.faith-footer-email-link:hover {
+  border-bottom-color: #FFFFFF;
+}
+
+/* Customer Care Trust Items */
+.faith-footer-care {
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faith-footer-care__item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  color: #CAD5DF;
+}
+
+.faith-footer-care__item span {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+/* Mobile Accordions */
+.faith-footer-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+  list-style: none;
+}
+
+.faith-footer-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faith-footer-accordion__icon {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-footer-col--nav,
+  .faith-footer-col--care {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.8rem;
+  }
+
+  .faith-footer-accordion__summary {
+    cursor: pointer;
+    padding-bottom: 0.5rem;
+  }
+
+  .faith-footer-accordion__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #CAD5DF;
+    transition: transform 0.3s var(--faith-ease);
+  }
+
+  .faith-footer-accordion[open] .faith-footer-accordion__icon {
+    transform: rotate(180deg);
+  }
+
+  .faith-footer-heading {
+    margin-bottom: 0;
+  }
+
+  .faith-footer-accordion__content {
+    padding-top: 1.4rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Bottom Legal, Social & Payment Bar */
+.faith-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 3rem;
+  padding-bottom: 1rem;
+}
+
+.faith-footer-bottom__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.faith-footer-bottom__copyright {
+  order: 4;
+  font-size: 1.25rem;
+  color: #9AA8B6;
+}
+
+.faith-footer-bottom__policies {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem 1.2rem;
+}
+
+.faith-footer-bottom__link {
+  font-size: 1.25rem;
+  color: #9AA8B6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.faith-footer-bottom__link:hover {
+  color: #FFFFFF;
+}
+
+.faith-footer-bottom__sep {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1rem;
+}
+
+.faith-footer-bottom__end {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.faith-footer-bottom__social {
+  display: flex;
+  justify-content: center;
+}
+
+.faith-footer-bottom__social-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.faith-footer-bottom__social-list .list-social__item {
+  margin: 0;
+}
+
+.faith-footer-bottom__social-list .list-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  color: #9AA8B6;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.faith-footer-bottom__social-list .list-social__link:hover {
+  color: #C48A57;
+}
+
+.faith-footer-bottom__social-list .list-social__link .svg-wrapper,
+.faith-footer-bottom__social-list .list-social__link .svg-wrapper svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: block;
+}
+
+.faith-footer-bottom__meta-sep {
+  display: none;
+  width: 1px;
+  height: 1.6rem;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.faith-footer-bottom__payments .list-payment {
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-footer-bottom__container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .faith-footer-bottom__copyright,
+  .faith-footer-bottom__policies,
+  .faith-footer-bottom__end {
+    order: initial;
+  }
+
+  .faith-footer-bottom__copyright {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .faith-footer-bottom__policies {
+    flex: 0 1 auto;
+  }
+
+  .faith-footer-bottom__end {
+    flex: 1 1 0;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.6rem;
+    min-width: 0;
+  }
+
+  .faith-footer-bottom__meta-sep {
+    display: block;
+  }
+
+  .faith-footer-bottom__payments .list-payment {
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================================================
+   10. GLOBAL REFINED MOTION & INTERACTION SYSTEM
+   ========================================================================== */
+
+/* 1. Hero Sequential Line-by-Line Entrance */
+@keyframes faithFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes faithHeroScale {
+  0% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.faith-hero-full-banner__bg {
+  overflow: hidden;
+}
+
+.faith-hero-full-banner__img {
+  animation: faithHeroScale 1.4s var(--faith-ease) forwards;
+  will-change: transform;
+}
+
+.faith-hero-full-banner__brandmark {
+  opacity: 0;
+  animation: faithFadeUp 0.8s var(--faith-ease) 0.1s forwards;
+}
+
+.faith-hero-full-banner__headline span:nth-child(1) {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.2s forwards;
+}
+
+.faith-hero-full-banner__headline span:nth-child(2) {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.32s forwards;
+}
+
+.faith-hero-full-banner__headline span:nth-child(3) {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.44s forwards;
+}
+
+.faith-hero-full-banner__headline span:nth-child(4) {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.56s forwards;
+}
+
+.faith-hero-full-banner__subtext {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.68s forwards;
+}
+
+.faith-hero-full-banner__actions {
+  opacity: 0;
+  animation: faithFadeUp 0.85s var(--faith-ease) 0.8s forwards;
+}
+
+/* 2. Global Scroll Reveal Classes */
+.faith-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--faith-dur-slow) var(--faith-ease), transform var(--faith-dur-slow) var(--faith-ease);
+  will-change: opacity, transform;
+}
+
+.faith-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* In Shopify Theme Editor Customizer: ALWAYS display with full opacity immediately (no blank sections/no lag) */
+html.shopify-design-mode .faith-reveal,
+.shopify-design-mode .faith-reveal,
+.shopify-section-loading .faith-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.faith-stagger-1 { transition-delay: 0.08s; }
+.faith-stagger-2 { transition-delay: 0.16s; }
+.faith-stagger-3 { transition-delay: 0.24s; }
+.faith-stagger-4 { transition-delay: 0.32s; }
+
+/* 3. Category Card Micro-Motion */
+.faith-sbl-card {
+  transition: transform var(--faith-dur-base) var(--faith-ease), box-shadow var(--faith-dur-base) var(--faith-ease), border-color var(--faith-dur-base) ease;
+}
+
+.faith-sbl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(35, 37, 40, 0.08);
+}
+
+.faith-sbl-card__img {
+  transition: transform 0.6s var(--faith-ease);
+}
+
+.faith-sbl-card:hover .faith-sbl-card__img {
+  transform: scale(1.035);
+}
+
+.faith-sbl-card__bar {
+  transition: background-color var(--faith-dur-fast) ease;
+}
+
+.faith-sbl-card:hover .faith-sbl-card__bar {
+  background-color: #E6D8C8;
+}
+
+.faith-sbl-card__title {
+  transition: transform var(--faith-dur-fast) var(--faith-ease);
+}
+
+.faith-sbl-card:hover .faith-sbl-card__title {
+  transform: translateX(3px);
+}
+
+.faith-sbl-card__arrow {
+  transition: transform var(--faith-dur-fast) var(--faith-ease);
+}
+
+.faith-sbl-card:hover .faith-sbl-card__arrow {
+  transform: translateX(5px);
+}
+
+/* 4. Best Sellers Link & Hover Refinements */
+.faith-best-sellers__view-all {
+  position: relative;
+  transition: color var(--faith-dur-fast) var(--faith-ease);
+}
+
+.faith-best-sellers__view-all::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: width var(--faith-dur-fast) var(--faith-ease);
+}
+
+.faith-best-sellers__view-all:hover::after {
+  width: 100%;
+}
+
+.faith-best-sellers__view-all svg {
+  transition: transform var(--faith-dur-fast) var(--faith-ease);
+}
+
+.faith-best-sellers__view-all:hover svg {
+  transform: translateX(5px);
+}
+
+.faith-prod-card {
+  transition: transform var(--faith-dur-base) var(--faith-ease);
+}
+
+.faith-prod-card:hover {
+  transform: translateY(-3px);
+}
+
+.faith-prod-card__img {
+  transition: opacity 0.45s var(--faith-ease), transform 0.65s var(--faith-ease);
+}
+
+.faith-prod-card:hover .faith-prod-card__img {
+  transform: scale(1.035);
+}
+
+.faith-prod-card__title {
+  transition: transform var(--faith-dur-fast) var(--faith-ease), color var(--faith-dur-fast) ease;
+}
+
+.faith-prod-card:hover .faith-prod-card__title {
+  transform: translateY(-2px);
+  color: #557591;
+}
+
+/* 5. Brand Values Pillar Dividers & Stagger */
+.faith-editorial-pillar--divider {
+  position: relative;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-editorial-pillar--divider::before {
+    transition: transform 0.7s var(--faith-ease);
+    transform-origin: top center;
+  }
+}
+
+/* 6. Sticky Header Subtle Elevation */
+.faith-header--scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px);
+  transition: all var(--faith-dur-base) var(--faith-ease);
+}
+
+/* 8. Theme-Wide Dawn Button Integration */
+.button.button--primary {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: #557591 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #557591 !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 4px 14px rgba(85, 117, 145, 0.20) !important;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease !important;
+}
+
+.button.button--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #3C5975;
+  transform: translateY(100%);
+  transform-origin: bottom center;
+  transition: transform 0.48s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.button.button--primary:hover::before {
+  transform: translateY(0);
+}
+
+.button.button--primary:hover {
+  transform: translateY(-2px);
+  border-color: #3C5975 !important;
+  box-shadow: 0 8px 24px rgba(60, 89, 117, 0.32) !important;
+}
+
+.button.button--primary:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+.button.button--secondary {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: transparent !important;
+  color: #1A1D20 !important;
+  border: 1px solid #48525A !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  transition: transform 0.45s var(--faith-ease), box-shadow 0.45s var(--faith-ease), border-color 0.4s ease !important;
+}
+
+.button.button--secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FFFFFF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--faith-ease);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.button.button--secondary:hover::before {
+  transform: scaleX(1);
+}
+
+.button.button--secondary:hover {
+  transform: translateY(-2px);
+  border-color: #1A1D20 !important;
+  box-shadow: 0 6px 18px rgba(26, 29, 32, 0.10) !important;
+}
+
+.button.button--secondary:active {
+  transform: translateY(0) scale(0.99) !important;
+  transition-duration: 0.12s !important;
+}
+
+/* 9. Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .faith-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   FAITH REAL APPAREL - PREMIUM PDP (PHASE 1: MAIN PRODUCT EXPERIENCE)
+   Strictly matching approved reference design
+   ========================================================================== */
+
+/* 1. Main Product Section Layout */
+product-info {
+  display: block !important;
+  width: 100% !important;
+}
+
+product-info .page-width {
+  max-width: 1540px !important;
+  width: 100% !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  margin: 0 auto !important;
+}
+
+@media screen and (min-width: 990px) {
+  product-info .page-width {
+    padding-left: 3.5rem !important;
+    padding-right: 3.5rem !important;
+  }
+}
+
+.product {
+  margin: 0 auto;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 1rem 0 2rem !important;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 990px) {
+  .product {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    column-gap: 3.2rem !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    padding: 1.2rem 0 2.5rem !important;
+  }
+
+  .product__media-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: sticky !important;
+    top: 95px !important;
+    align-self: start !important;
+    z-index: 2 !important;
+  }
+
+  .product__info-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.product__info-wrapper.scroll-trigger {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 2. Gallery Layout — Vertical Thumbnails on Left of Main Image on Desktop */
+@media screen and (min-width: 990px) {
+  media-gallery {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    gap: 1.2rem !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+
+  /* Main Large Image Viewer */
+  [id^="GalleryViewer-"] {
+    flex: 1 1 auto !important;
+    width: calc(100% - 84px) !important;
+    position: relative !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    background-color: #F8F5EE !important;
+  }
+
+  /* Vertical Thumbnails Slider */
+  [id^="GalleryThumbnails-"],
+  media-gallery .thumbnail-slider {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    max-height: 620px !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    scrollbar-width: none !important;
+  }
+
+  /* Hide thumbnail rail chevron buttons (thumbnails are vertically scrollable) */
+  media-gallery .thumbnail-slider > .slider-button {
+    display: none !important;
+  }
+
+  [id^="GalleryThumbnails-"]::-webkit-scrollbar,
+  media-gallery .thumbnail-slider::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  media-gallery .thumbnail-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.8rem !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  media-gallery .thumbnail-list__item {
+    width: 72px !important;
+    height: 72px !important;
+    flex: 0 0 72px !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    border: 1.5px solid rgba(49, 72, 92, 0.14) !important;
+    cursor: pointer !important;
+    background-color: #FAF8F5 !important;
+    transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease !important;
+  }
+
+  media-gallery .thumbnail-list__item button {
+    opacity: 0.8 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  media-gallery .thumbnail-list__item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background-color: #FAF8F5 !important;
+  }
+
+  media-gallery .thumbnail-list__item:hover button,
+  media-gallery .thumbnail-list__item.is-active button,
+  media-gallery .thumbnail-list__item button[aria-current="true"] {
+    opacity: 1 !important;
+  }
+
+  media-gallery .thumbnail-list__item.is-active,
+  media-gallery .thumbnail-list__item:has(button[aria-current="true"]) {
+    border: 2px solid #31485C !important;
+  }
+
+  /* Main Image Navigation Arrows & Chevrons */
+  media-gallery .slider-buttons {
+    display: flex !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: translateY(-50%) !important;
+    justify-content: space-between !important;
+    padding: 0 1.2rem !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+  }
+
+  media-gallery .slider-counter {
+    display: none !important;
+  }
+
+  media-gallery .slider-button {
+    pointer-events: auto !important;
+    width: 40px !important;
+    height: 40px !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #1A1D20 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    cursor: pointer !important;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+  }
+
+  media-gallery .slider-button:hover {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  media-gallery .slider-button--prev:hover {
+    transform: translateX(-2px) !important;
+  }
+
+  media-gallery .slider-button--next:hover {
+    transform: translateX(2px) !important;
+  }
+}
+
+/* Rounded and Unified Main Media Container */
+.product__media-wrapper .product-media-container,
+.product__media-wrapper .product__modal-opener,
+.product__media-wrapper .product__media {
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative !important;
+  border-radius: 6px !important;
+  background-color: #FAF8F5 !important;
+}
+
+@media screen and (min-width: 990px) {
+  .product__media-wrapper .product-media-container,
+  .product__media-wrapper .product__modal-opener,
+  .product__media-wrapper .product__media {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    max-height: 680px !important;
+    min-height: auto !important;
+  }
+}
+
+.product__media-wrapper .product__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 6px !important;
+  background-color: #FAF8F5 !important;
+}
+
+/* Subtle 250ms crossfade on media change */
+.product__media-item.is-active {
+  animation: faithMediaFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+@keyframes faithMediaFadeIn {
+  from {
+    opacity: 0.75;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Zoom Icon on Main Media */
+.product__modal-opener--image .product__media-icon {
+  position: absolute !important;
+  right: 1.6rem !important;
+  bottom: 1.6rem !important;
+  top: auto !important;
+  left: auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: #1A1D20 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease !important;
+}
+
+.product__modal-opener--image .product__media-icon:hover {
+  transform: scale(1.08) !important;
+}
+
+/* Rounded main media presentation */
+.product__media-item {
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #F6F2EA;
+}
+
+.product__media-item img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* 3. Product Info Column Elements */
+.product__info-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.product__info-container > * + * {
+  margin: 0 !important;
+}
+
+/* Breadcrumb */
+.faith-product-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: #7A828B;
+  margin: 0 0 0.7rem 0 !important;
+  text-transform: uppercase;
+}
+
+.faith-product-breadcrumb a {
+  color: #7A828B;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.faith-product-breadcrumb a:hover {
+  color: #31485C;
+}
+
+.faith-product-breadcrumb__sep {
+  opacity: 0.5;
+}
+
+/* Title */
+.product__title {
+  margin: 0 0 0.6rem 0 !important;
+}
+
+.product__title h1,
+.product__title .h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(2.6rem, 2.4vw, 3.4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.015em !important;
+  color: #1A1D20 !important;
+  margin: 0 !important;
+}
+
+/* Rating Badge */
+.faith-product-rating-wrap {
+  margin: 0 0 0.8rem 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+.faith-product-rating-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.faith-product-rating-anchor:hover {
+  opacity: 0.85;
+}
+
+.faith-product-rating-anchor:hover .jdgm-prev-badge__text,
+.faith-product-rating-anchor:hover .faith-product-rating-count {
+  text-decoration: underline;
+}
+
+.faith-product-rating-anchor .jdgm-widget {
+  display: inline-flex;
+  align-items: center;
+}
+
+.faith-product-rating-anchor .jdgm-prev-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.faith-product-rating-anchor .jdgm-star {
+  color: #E2953B !important;
+  font-size: 14px !important;
+}
+
+.faith-product-rating-anchor .jdgm-prev-badge__text {
+  font-size: 1.3rem !important;
+  color: #646A72 !important;
+  font-weight: 500 !important;
+}
+
+/* Collection product cards: keep Judge.me badge visible under title */
+.product-card-wrapper .faith-card-jdgm {
+  margin: 0.4rem 0 0.5rem;
+  line-height: 1.2;
+}
+
+.product-card-wrapper .faith-card-jdgm .jdgm-prev-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.product-card-wrapper .faith-card-jdgm .jdgm-prev-badge[data-average-rating='0.00'] {
+  display: none !important;
+}
+
+.product-card-wrapper .faith-card-jdgm .jdgm-star {
+  color: #e2953b !important;
+  font-size: 14px !important;
+}
+
+.product-card-wrapper .faith-card-jdgm .jdgm-prev-badge__text {
+  visibility: visible !important;
+  font-size: 1.3rem !important;
+  color: #646a72 !important;
+  font-weight: 500 !important;
+}
+
+.faith-product-stars {
+  color: #E2953B;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.faith-product-rating-score {
+  font-weight: 700;
+  color: #1A1D20;
+}
+
+.faith-product-rating-count {
+  color: #646A72;
+}
+
+/* Price */
+.price--large,
+.product__info-container .price {
+  margin: 0 0 1rem 0 !important;
+}
+
+.price--large .price__regular .price-item--regular,
+.price--large .price__sale .price-item--sale {
+  font-size: 2.3rem !important;
+  font-weight: 600 !important;
+  color: #1A1D20 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.product__info-container .product__tax,
+.product__info-container .installment {
+  display: none !important;
+}
+
+/* Short Summary */
+.faith-product-summary {
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: #4A5058;
+  margin: 0 0 1.4rem 0 !important;
+  max-width: 100%;
+}
+
+/* Variant Pickers (Color Swatches & Size Pills) */
+.product-form__input {
+  margin: 0 0 1.2rem 0 !important;
+  padding: 0 !important;
+}
+
+.faith-variant-legend {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-bottom: 0.65rem !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  color: #1A1D20 !important;
+}
+
+.faith-variant-selected-value {
+  font-weight: 400;
+  color: #4A5058;
+  margin-left: 0.4rem;
+}
+
+.faith-size-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #646A72;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.faith-size-guide-btn:hover {
+  color: #31485C;
+}
+
+/* True-to-Size Fit indicator (near size selector) */
+.faith-true-to-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.15rem 0 1.1rem;
+  padding: 0;
+  color: #4A5058;
+  line-height: 1.2;
+}
+
+.faith-true-to-size__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6F8F8A;
+  flex-shrink: 0;
+}
+
+.faith-true-to-size__label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2A2F36;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-true-to-size {
+    margin-bottom: 1rem;
+  }
+
+  .faith-true-to-size__label {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Color Swatches Grid */
+.product-form__input--color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  overflow: visible;
+  max-width: 100%;
+}
+
+.product-form__input--color-swatches input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.faith-color-swatch-label {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  background-color: var(--swatch-color, transparent) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.faith-color-swatch-label:hover {
+  transform: scale(1.05) !important;
+}
+
+/* Unconfigured: real Shopify color name, no invented hex */
+.faith-color-swatch-label--unconfigured {
+  width: auto !important;
+  min-width: 2.8rem !important;
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 0.35rem 0.7rem !important;
+  border-radius: 4px !important;
+  border-style: dashed !important;
+  border-color: rgba(49, 72, 92, 0.4) !important;
+  background-color: #ffffff !important;
+  overflow: visible !important;
+}
+
+.faith-color-swatch-text {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1a1d20;
+  white-space: nowrap;
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.faith-color-swatch-circle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--swatch-color, transparent);
+}
+
+.faith-color-swatch-circle--image {
+  background-color: transparent;
+  background-image: var(--swatch-image);
+  background-size: cover;
+  background-position: var(--swatch-focal-point, center);
+  background-repeat: no-repeat;
+}
+
+/* Ensure variant-image swatches paint even if nested span is constrained */
+.faith-color-swatch-label:has(.faith-color-swatch-circle--image) {
+  background-color: transparent !important;
+  background-image: var(--swatch-image) !important;
+  background-size: cover !important;
+  background-position: var(--swatch-focal-point, center) !important;
+  background-repeat: no-repeat !important;
+}
+
+.product-form__input--color-swatches input[type="radio"]:checked + .faith-color-swatch-label {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #31485C !important;
+  transform: scale(1.08) !important;
+}
+
+.product-form__input--color-swatches input[type="radio"]:checked + .faith-color-swatch-label:hover {
+  transform: scale(1.08) !important;
+}
+
+.product-form__input--color-swatches input[type="radio"]:focus-visible + .faith-color-swatch-label {
+  outline: 2px solid #31485C;
+  outline-offset: 3px;
+}
+
+.product-form__input--color-swatches input[type="radio"].disabled + .faith-color-swatch-label {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.product-form__input--color-swatches input[type="radio"].disabled + .faith-color-swatch-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.6px),
+    rgba(26, 29, 32, 0.55) calc(50% - 0.6px),
+    rgba(26, 29, 32, 0.55) calc(50% + 0.6px),
+    transparent calc(50% + 0.6px)
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Size Pills Grid */
+.product-form__input--pill:not(.product-form__input--color-swatches) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.product-form__input--pill:not(.product-form__input--color-swatches) input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.faith-size-pill-label {
+  min-width: 46px !important;
+  height: 40px !important;
+  padding: 0 1.2rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #D5CEBF !important;
+  border-radius: 4px !important;
+  background-color: #FAF7F2 !important;
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
+  color: #1A1D20 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.faith-size-pill-label:hover {
+  border-color: #31485C !important;
+  background-color: #FFFFFF !important;
+}
+
+.product-form__input--pill input[type="radio"]:checked + .faith-size-pill-label {
+  background-color: #FFFFFF !important;
+  border: 2px solid #31485C !important;
+  color: #31485C !important;
+  font-weight: 700 !important;
+}
+
+.product-form__input--pill input[type="radio"].disabled + .faith-size-pill-label {
+  opacity: 0.4 !important;
+  text-decoration: line-through !important;
+  cursor: not-allowed !important;
+}
+
+/* Quantity Selector */
+.product-form__quantity {
+  margin: 0 0 1.3rem 0 !important;
+}
+
+.product-form__quantity .form__label {
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  color: #1A1D20 !important;
+  margin: 0 0 0.6rem 0 !important;
+}
+
+.quantity {
+  width: 118px !important;
+  min-height: 42px !important;
+  border: 1px solid #D5CEBF !important;
+  border-radius: 4px !important;
+  background-color: #FAF7F2 !important;
+}
+
+.quantity__input {
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  color: #1A1D20 !important;
+}
+
+/* Buy Buttons (Add to Cart & Dynamic Checkout) */
+.product-form__buttons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.8rem !important;
+  margin: 0 0 0.8rem 0 !important;
+}
+
+.product-form__submit,
+.product-form__submit.button,
+.product-form__submit.button--secondary,
+.product-form__submit.button--primary {
+  background-color: #557591 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #557591 !important;
+  border-radius: 4px !important;
+  min-height: 50px !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 4px 14px rgba(85, 117, 145, 0.20) !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease !important;
+}
+
+.product-form__submit::before,
+.product-form__submit::after {
+  display: none !important;
+}
+
+.product-form__submit span {
+  color: #FFFFFF !important;
+}
+
+.product-form__submit:hover:not([disabled]) {
+  background-color: #46637D !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 22px rgba(85, 117, 145, 0.30) !important;
+}
+
+.product-form__submit:active:not([disabled]) {
+  transform: translateY(0) !important;
+}
+
+.shopify-payment-button {
+  margin: 0 !important;
+}
+
+.shopify-payment-button__button {
+  border-radius: 4px !important;
+  min-height: 50px !important;
+  font-size: 1.4rem !important;
+}
+
+.shopify-payment-button__more-options {
+  margin: 0.6rem 0 1rem 0 !important;
+  font-size: 1.2rem !important;
+  text-align: center !important;
+  display: block !important;
+  color: #646A72 !important;
+}
+
+/* Inventory In-Stock Badge */
+.faith-inventory-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #2E7D32;
+  margin: 0 0 1.2rem 0 !important;
+}
+
+.faith-inventory-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.faith-inventory-dot.in-stock {
+  background-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+}
+
+.faith-inventory-dot.out-of-stock {
+  background-color: #9E2A2B;
+}
+
+/* Trust Strip */
+.faith-product-trust-strip {
+  background-color: #FAF6F0;
+  border: 1px solid #E8E1D5;
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 0.2rem 0 0 0 !important;
+}
+
+@media screen and (max-width: 600px) {
+  .faith-product-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.faith-product-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.faith-product-trust-icon {
+  color: #6F8F8A;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faith-product-trust-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.faith-product-trust-text strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1A1D20;
+}
+
+.faith-product-trust-text span {
+  font-size: 1.1rem;
+  color: #656C74;
+}
+
+/* Size Guide Modal Dialog */
+.faith-size-modal {
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  max-width: 560px;
+  width: 92vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  background-color: #FAF8F5;
+  overflow: hidden;
+}
+
+.faith-size-modal::backdrop {
+  background: rgba(49, 72, 92, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.faith-size-modal__content {
+  padding: 2.4rem;
+}
+
+.faith-size-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E5DED3;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.faith-size-modal__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #1A1D20;
+  margin: 0;
+}
+
+.faith-size-modal__close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #646A72;
+  padding: 0.4rem;
+  line-height: 1;
+}
+
+.faith-size-modal__close:hover {
+  color: #1A1D20;
+}
+
+.faith-size-modal__note {
+  font-size: 1.35rem;
+  color: #555A60;
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
+
+.faith-size-modal__subtitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.faith-size-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.8rem;
+  max-width: 100%;
+}
+
+.faith-size-table,
+.faith-size-chart-content table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  font-size: 1.3rem;
+  text-align: left;
+}
+
+.faith-size-table th,
+.faith-size-chart-content table th {
+  background-color: #EDE7DC;
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  color: #1A1D20;
+  border-bottom: 2px solid #D5CEBF;
+}
+
+.faith-size-table td,
+.faith-size-chart-content table td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid #E8E2D7;
+  color: #353B42;
+}
+
+.faith-size-table tbody tr:nth-child(even),
+.faith-size-chart-content table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.faith-size-chart-content {
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: #353B42;
+}
+
+.faith-size-chart-content p {
+  margin: 0 0 1rem 0;
+}
+
+.faith-size-chart-content p:last-child {
+  margin-bottom: 0;
+}
+
+.faith-size-chart-image-wrap {
+  text-align: center;
+}
+
+.faith-size-chart-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.faith-size-care-tip {
+  background-color: #F1ECE3;
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #555A60;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-size-modal {
+    max-width: 96vw;
+  }
+
+  .faith-size-modal__content {
+    padding: 1.8rem 1.4rem;
+  }
+
+  .faith-size-modal__title {
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================================================================
+   FAITH REAL APPAREL — SHARE YOUR STORY EXPERIENCE
+   Aesthetic: Warm, Editorial, Human, Community-Centered
+   ========================================================================== */
+
+/* Shared Buttons */
+.faith-story-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.faith-story-btn--primary {
+  background-color: #31485C;
+  color: #FAF8F5;
+  border-color: #31485C;
+}
+
+.faith-story-btn--primary:hover {
+  background-color: #6F8F8A;
+  border-color: #6F8F8A;
+  color: #FFFFFF;
+}
+
+.faith-story-btn--primary:hover .faith-story-btn__arrow {
+  transform: translateY(3px);
+}
+
+.faith-story-btn--submit {
+  background-color: #31485C;
+  color: #FAF8F5;
+  border-color: #31485C;
+  width: 100%;
+  padding: 1.6rem 3rem;
+  font-size: 1.3rem;
+}
+
+.faith-story-btn--submit:hover {
+  background-color: #6F8F8A;
+  border-color: #6F8F8A;
+  color: #FFFFFF;
+}
+
+.faith-story-btn--submit:hover .faith-story-btn__arrow {
+  transform: translateX(4px);
+}
+
+.faith-story-btn--light {
+  background-color: #FAF8F5;
+  color: #31485C;
+  border-color: #FAF8F5;
+}
+
+.faith-story-btn--light:hover {
+  background-color: #6F8F8A;
+  color: #FFFFFF;
+  border-color: #6F8F8A;
+}
+
+.faith-story-btn--light:hover .faith-story-btn__arrow {
+  transform: translateX(4px);
+}
+
+.faith-story-btn__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+  font-size: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. SHARE STORY — HERO
+   -------------------------------------------------------------------------- */
+.faith-story-hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-story-hero__inner--with-image {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-story-hero__inner--with-image {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6rem;
+  }
+}
+
+.faith-story-hero__inner--text-only {
+  max-width: 860px;
+  text-align: center;
+}
+
+.faith-story-hero__inner--text-only .faith-story-hero__action {
+  justify-content: center;
+}
+
+.faith-story-hero__eyebrow {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-story-hero__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.6rem;
+  line-height: 1.18;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-hero__title {
+    font-size: 4.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-story-hero__title {
+    font-size: 5.6rem;
+  }
+}
+
+.faith-story-hero__copy {
+  font-family: inherit;
+  font-size: 1.6rem;
+  line-height: 1.65;
+  color: rgba(49, 72, 92, 0.85);
+  margin: 0 0 3.2rem 0;
+  max-width: 620px;
+}
+
+.faith-story-hero__inner--text-only .faith-story-hero__copy {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faith-story-hero__action {
+  display: flex;
+}
+
+.faith-story-hero__image-wrap {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(35, 37, 40, 0.08);
+}
+
+.faith-story-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   2. SHARE STORY — PURPOSE & PROMPTS
+   -------------------------------------------------------------------------- */
+.faith-story-purpose__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-story-purpose__header {
+  max-width: 780px;
+  margin: 0 auto 4.5rem auto;
+  text-align: center;
+}
+
+.faith-story-purpose__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-story-purpose__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-purpose__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-story-purpose__copy {
+  font-family: inherit;
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: rgba(49, 72, 92, 0.85);
+}
+
+.faith-story-prompts {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(49, 72, 92, 0.1);
+  border-radius: 6px;
+  padding: 3.5rem 2.5rem;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-prompts {
+    padding: 4.5rem 4rem;
+  }
+}
+
+.faith-story-prompts__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.2rem auto;
+}
+
+.faith-story-prompts__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 0.8rem 0;
+}
+
+.faith-story-prompts__subtitle {
+  font-size: 1.4rem;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faith-story-prompts__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-prompts__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4rem;
+  }
+}
+
+.faith-story-prompt-card {
+  background-color: #F8F5EE;
+  border: 1px solid rgba(49, 72, 92, 0.08);
+  border-radius: 4px;
+  padding: 2.2rem 2.4rem;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faith-story-prompt-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(111, 143, 138, 0.35);
+  box-shadow: 0 8px 24px rgba(35, 37, 40, 0.04);
+}
+
+.faith-story-prompt-card__number {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #B89A73;
+  margin-bottom: 0.8rem;
+}
+
+.faith-story-prompt-card__title {
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 0.6rem 0;
+}
+
+.faith-story-prompt-card__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+.faith-story-prompts__note {
+  text-align: center;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: rgba(49, 72, 92, 0.65);
+  margin-top: 1rem;
+}
+
+.faith-story-prompts__note p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. SHARE STORY — FORM
+   -------------------------------------------------------------------------- */
+.faith-story-form-section__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-story-form-section__header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.faith-story-form-section__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-story-form-section__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-form-section__title {
+    font-size: 4.2rem;
+  }
+}
+
+.faith-story-form-section__subtitle {
+  font-size: 1.55rem;
+  color: rgba(49, 72, 92, 0.8);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faith-story-form-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(49, 72, 92, 0.12);
+  border-radius: 6px;
+  padding: 3rem 2.2rem;
+  box-shadow: 0 12px 36px rgba(35, 37, 40, 0.05);
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-form-card {
+    padding: 4.5rem 4.5rem;
+  }
+}
+
+.faith-story-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.faith-story-form__row--2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-form__row--2col {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem;
+  }
+}
+
+.faith-story-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.faith-story-form__label {
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #31485C;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.faith-story-form__required {
+  color: #6F8F8A;
+  font-weight: 700;
+}
+
+.faith-story-form__optional {
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: rgba(49, 72, 92, 0.55);
+}
+
+.faith-story-form__input,
+.faith-story-form__textarea {
+  font-family: inherit;
+  font-size: 1.45rem;
+  color: #31485C;
+  background-color: #FAF8F5;
+  border: 1px solid #D8D2C8;
+  border-radius: 3px;
+  padding: 1.2rem 1.4rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.faith-story-form__input:focus,
+.faith-story-form__textarea:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #6F8F8A;
+  box-shadow: 0 0 0 3px rgba(111, 143, 138, 0.15);
+}
+
+.faith-story-form__input::placeholder,
+.faith-story-form__textarea::placeholder {
+  color: rgba(49, 72, 92, 0.4);
+}
+
+.faith-story-form__textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.6;
+}
+
+.faith-story-form__consent-box {
+  background-color: #F8F5EE;
+  border: 1px solid rgba(49, 72, 92, 0.08);
+  border-radius: 4px;
+  padding: 1.8rem 2rem;
+  margin-top: 0.5rem;
+}
+
+.faith-story-form__checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faith-story-form__checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.faith-story-form__checkbox-custom {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid #31485C;
+  border-radius: 3px;
+  background-color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.2rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faith-story-form__checkbox:checked + .faith-story-form__checkbox-custom {
+  background-color: #31485C;
+  border-color: #31485C;
+}
+
+.faith-story-form__checkbox:checked + .faith-story-form__checkbox-custom::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid #FAF8F5;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.faith-story-form__checkbox:focus-visible + .faith-story-form__checkbox-custom {
+  outline: 2px solid #6F8F8A;
+  outline-offset: 2px;
+}
+
+.faith-story-form__checkbox-text {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #31485C;
+}
+
+.faith-story-form__privacy-note {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.65);
+  margin: 1.2rem 0 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(49, 72, 92, 0.08);
+}
+
+.faith-story-form__link {
+  color: #31485C;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.faith-story-form__link:hover {
+  color: #6F8F8A;
+}
+
+.faith-story-form__action {
+  margin-top: 0.8rem;
+}
+
+.faith-story-btn--submit.is-submitting {
+  opacity: 0.75;
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* Form Success State */
+.faith-story-form__success {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background-color: #F3F7F6;
+  border: 1px solid rgba(111, 143, 138, 0.35);
+  border-radius: 4px;
+}
+
+.faith-story-form__success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #6F8F8A;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+}
+
+.faith-story-form__success-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1rem 0;
+}
+
+.faith-story-form__success-text {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: rgba(49, 72, 92, 0.85);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Form Error Banner */
+.faith-story-form__error-banner {
+  background-color: #FDF2F2;
+  border: 1px solid #F5C6CB;
+  border-radius: 4px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.faith-story-form__error-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #721C24;
+  margin: 0 0 0.8rem 0;
+}
+
+.faith-story-form__error-list {
+  margin: 0;
+  padding-left: 2rem;
+  color: #721C24;
+  font-size: 1.3rem;
+}
+
+.faith-story-form__error-list a {
+  color: #721C24;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   4. SHARE STORY — SHOWCASE
+   -------------------------------------------------------------------------- */
+.faith-story-showcase__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-story-showcase__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4.5rem auto;
+}
+
+.faith-story-showcase__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-story-showcase__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-showcase__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-story-showcase__subtitle {
+  font-size: 1.5rem;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+.faith-story-showcase__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-showcase__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-story-showcase__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.faith-story-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(49, 72, 92, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(35, 37, 40, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faith-story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(35, 37, 40, 0.08);
+}
+
+.faith-story-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #F5EFEB;
+}
+
+.faith-story-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faith-story-card__content {
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.faith-story-card__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-story-card__excerpt {
+  font-family: inherit;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: rgba(49, 72, 92, 0.85);
+  margin: 0 0 1.8rem 0;
+  flex: 1 1 auto;
+  font-style: normal;
+}
+
+.faith-story-card__author-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(49, 72, 92, 0.08);
+  font-size: 1.25rem;
+}
+
+.faith-story-card__author-name {
+  font-weight: 600;
+  color: #31485C;
+}
+
+.faith-story-card__author-location {
+  color: rgba(49, 72, 92, 0.55);
+}
+
+.faith-story-card__link-wrap {
+  margin-top: 1.4rem;
+}
+
+.faith-story-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #6F8F8A;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.faith-story-card__link:hover {
+  color: #31485C;
+  gap: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. SHARE STORY — CLOSING
+   -------------------------------------------------------------------------- */
+.faith-story-closing__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.faith-story-closing__icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.faith-story-closing__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-story-closing__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: #F8F4EE;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-story-closing__title {
+    font-size: 4.4rem;
+  }
+}
+
+.faith-story-closing__copy {
+  font-family: inherit;
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: rgba(248, 244, 238, 0.85);
+  margin: 0 0 3.2rem 0;
+}
+
+.faith-story-closing__action {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   FAITH REAL APPAREL — BRAND AMBASSADOR EXPERIENCE
+   Aesthetic: Purpose-Driven, Authentic, Premium, Community-Centered
+   ========================================================================== */
+
+/* Shared Ambassador Buttons */
+.faith-ambassador-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem 3rem;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-btn--primary {
+  background-color: #31485C;
+  color: #FAF8F5;
+  border-color: #31485C;
+}
+
+.faith-ambassador-btn--primary:hover {
+  background-color: #6F8F8A;
+  border-color: #6F8F8A;
+  color: #FFFFFF;
+}
+
+.faith-ambassador-btn--primary:hover .faith-ambassador-btn__arrow {
+  transform: translateX(4px);
+}
+
+.faith-ambassador-btn--light {
+  background-color: #FAF8F5;
+  color: #31485C;
+  border-color: #FAF8F5;
+}
+
+.faith-ambassador-btn--light:hover {
+  background-color: #6F8F8A;
+  color: #FFFFFF;
+  border-color: #6F8F8A;
+}
+
+.faith-ambassador-btn--light:hover .faith-ambassador-btn__arrow {
+  transform: translateX(4px);
+}
+
+.faith-ambassador-btn__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+  font-size: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. AMBASSADOR — HERO
+   -------------------------------------------------------------------------- */
+.faith-ambassador-hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-hero__inner--with-image {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .faith-ambassador-hero__inner--with-image {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6rem;
+  }
+}
+
+.faith-ambassador-hero__inner--text-only {
+  max-width: 860px;
+  text-align: center;
+}
+
+.faith-ambassador-hero__inner--text-only .faith-ambassador-hero__action {
+  justify-content: center;
+}
+
+.faith-ambassador-hero__eyebrow {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-ambassador-hero__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.6rem;
+  line-height: 1.18;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-hero__title {
+    font-size: 4.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-ambassador-hero__title {
+    font-size: 5.6rem;
+  }
+}
+
+.faith-ambassador-hero__copy {
+  font-family: inherit;
+  font-size: 1.6rem;
+  line-height: 1.65;
+  color: rgba(49, 72, 92, 0.85);
+  margin: 0 0 3.2rem 0;
+  max-width: 620px;
+}
+
+.faith-ambassador-hero__inner--text-only .faith-ambassador-hero__copy {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faith-ambassador-hero__action {
+  display: flex;
+}
+
+.faith-ambassador-hero__image-wrap {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(35, 37, 40, 0.08);
+}
+
+.faith-ambassador-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   2. AMBASSADOR — PURPOSE & WHO IT'S FOR
+   -------------------------------------------------------------------------- */
+.faith-ambassador-purpose__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-purpose__header {
+  max-width: 780px;
+  margin: 0 auto 4.5rem auto;
+  text-align: center;
+}
+
+.faith-ambassador-purpose__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-ambassador-purpose__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-purpose__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-ambassador-purpose__copy {
+  font-family: inherit;
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: rgba(49, 72, 92, 0.85);
+}
+
+.faith-ambassador-audience {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(49, 72, 92, 0.1);
+  border-radius: 6px;
+  padding: 3.5rem 2.5rem;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-audience {
+    padding: 4.5rem 4rem;
+  }
+}
+
+.faith-ambassador-audience__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.2rem auto;
+}
+
+.faith-ambassador-audience__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 0.8rem 0;
+}
+
+.faith-ambassador-audience__subtitle {
+  font-size: 1.4rem;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faith-ambassador-audience__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-audience__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4rem;
+  }
+}
+
+.faith-ambassador-audience-card {
+  background-color: #F8F5EE;
+  border: 1px solid rgba(49, 72, 92, 0.08);
+  border-radius: 4px;
+  padding: 2.2rem 2.4rem;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faith-ambassador-audience-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(111, 143, 138, 0.35);
+  box-shadow: 0 8px 24px rgba(35, 37, 40, 0.04);
+}
+
+.faith-ambassador-audience-card__icon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #6F8F8A;
+  margin-bottom: 1.2rem;
+}
+
+.faith-ambassador-audience-card__title {
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 0.6rem 0;
+}
+
+.faith-ambassador-audience-card__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. AMBASSADOR — HOW IT WORKS
+   -------------------------------------------------------------------------- */
+.faith-ambassador-steps__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-steps__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4.5rem auto;
+}
+
+.faith-ambassador-steps__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-ambassador-steps__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-steps__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-ambassador-steps__subtitle {
+  font-size: 1.55rem;
+  color: rgba(49, 72, 92, 0.8);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faith-ambassador-steps__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-steps__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-ambassador-steps__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.faith-ambassador-step-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(49, 72, 92, 0.1);
+  border-radius: 4px;
+  padding: 2.8rem 2.2rem;
+  box-shadow: 0 8px 24px rgba(35, 37, 40, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+.faith-ambassador-step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(35, 37, 40, 0.08);
+  border-color: rgba(111, 143, 138, 0.35);
+}
+
+.faith-ambassador-step-card__number {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #B89A73;
+  margin-bottom: 1.2rem;
+}
+
+.faith-ambassador-step-card__title {
+  font-family: inherit;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 0.8rem 0;
+}
+
+.faith-ambassador-step-card__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. AMBASSADOR — BENEFITS
+   -------------------------------------------------------------------------- */
+.faith-ambassador-benefits__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-benefits__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4.5rem auto;
+}
+
+.faith-ambassador-benefits__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-ambassador-benefits__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-benefits__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-ambassador-benefits__subtitle {
+  font-size: 1.55rem;
+  color: rgba(49, 72, 92, 0.8);
+  margin: 0;
+}
+
+.faith-ambassador-benefits__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-benefits__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-ambassador-benefits__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+.faith-ambassador-benefit-card {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(49, 72, 92, 0.08);
+  border-radius: 4px;
+  padding: 2.6rem 2.4rem;
+  box-shadow: 0 6px 20px rgba(35, 37, 40, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.faith-ambassador-benefit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(35, 37, 40, 0.06);
+  border-color: rgba(111, 143, 138, 0.35);
+}
+
+.faith-ambassador-benefit-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(111, 143, 138, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+}
+
+.faith-ambassador-benefit-card__title {
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 0.6rem 0;
+}
+
+.faith-ambassador-benefit-card__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. AMBASSADOR — STANDARDS
+   -------------------------------------------------------------------------- */
+.faith-ambassador-standards__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-standards__card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(49, 72, 92, 0.12);
+  border-radius: 6px;
+  padding: 3.5rem 2.5rem;
+  box-shadow: 0 10px 32px rgba(35, 37, 40, 0.04);
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-standards__card {
+    padding: 4.5rem 4rem;
+  }
+}
+
+.faith-ambassador-standards__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.2rem auto;
+}
+
+.faith-ambassador-standards__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-ambassador-standards__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-standards__title {
+    font-size: 3.6rem;
+  }
+}
+
+.faith-ambassador-standards__subtitle {
+  font-size: 1.45rem;
+  color: rgba(49, 72, 92, 0.8);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.faith-ambassador-standards__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.faith-ambassador-standard-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid rgba(49, 72, 92, 0.08);
+}
+
+.faith-ambassador-standard-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.faith-ambassador-standard-item__check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #6F8F8A;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.faith-ambassador-standard-item__content {
+  flex: 1 1 auto;
+}
+
+.faith-ambassador-standard-item__title {
+  font-family: inherit;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #31485C;
+  margin: 0 0 0.4rem 0;
+}
+
+.faith-ambassador-standard-item__text {
+  font-family: inherit;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: rgba(49, 72, 92, 0.75);
+  margin: 0;
+}
+
+.faith-ambassador-standards__footnote {
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(49, 72, 92, 0.08);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: rgba(49, 72, 92, 0.6);
+  text-align: center;
+}
+
+.faith-ambassador-standards__footnote p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. AMBASSADOR — FAQ
+   -------------------------------------------------------------------------- */
+.faith-ambassador-faq__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-faq__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem auto;
+}
+
+.faith-ambassador-faq__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1rem 0;
+}
+
+.faith-ambassador-faq__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #31485C;
+  margin: 0 0 1.2rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-faq__title {
+    font-size: 4rem;
+  }
+}
+
+.faith-ambassador-faq__subtitle {
+  font-size: 1.5rem;
+  color: rgba(49, 72, 92, 0.8);
+  margin: 0;
+}
+
+.faith-ambassador-faq__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.faith-ambassador-faq-item {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(49, 72, 92, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faith-ambassador-faq-item[open] {
+  border-color: rgba(111, 143, 138, 0.4);
+  box-shadow: 0 6px 20px rgba(35, 37, 40, 0.04);
+}
+
+.faith-ambassador-faq-item__summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.8rem 2.2rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: inherit;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #31485C;
+  transition: color 0.2s ease;
+}
+
+.faith-ambassador-faq-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faith-ambassador-faq-item__summary:hover {
+  color: #6F8F8A;
+}
+
+.faith-ambassador-faq-item__icon {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #B89A73;
+  transition: transform 0.25s ease;
+  line-height: 1;
+}
+
+.faith-ambassador-faq-item[open] .faith-ambassador-faq-item__icon {
+  transform: rotate(45deg);
+}
+
+.faith-ambassador-faq-item__answer {
+  padding: 0 2.2rem 2rem 2.2rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  line-height: 1.65;
+  color: rgba(49, 72, 92, 0.85);
+  border-top: 1px solid rgba(49, 72, 92, 0.06);
+  padding-top: 1.6rem;
+}
+
+.faith-ambassador-faq-item__answer-inner {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. AMBASSADOR — CLOSING CTA
+   -------------------------------------------------------------------------- */
+.faith-ambassador-cta__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.faith-ambassador-cta__icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.faith-ambassador-cta__eyebrow {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0 0 1.2rem 0;
+}
+
+.faith-ambassador-cta__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: #F8F4EE;
+  margin: 0 0 1.6rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-ambassador-cta__title {
+    font-size: 4.4rem;
+  }
+}
+
+.faith-ambassador-cta__copy {
+  font-family: inherit;
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: rgba(248, 244, 238, 0.85);
+  margin: 0 0 3.2rem 0;
+}
+
+.faith-ambassador-cta__action {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3.5rem;
+}
+
+.faith-ambassador-cta__signoff {
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(248, 244, 238, 0.15);
+}
+
+.faith-ambassador-cta__mantra {
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B89A73;
+  margin: 0;
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   Faith Real — Cart Free Shipping Progress ($100) — matches PDP card
+   -------------------------------------------------------------------------- */
+.faith-cart-fs {
+  margin: 0 0 1.6rem;
+}
+
+.faith-cart-fs[hidden] {
+  display: none !important;
+}
+
+.faith-cart-fs__card {
+  background-color: #FAF4EC;
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.faith-cart-fs__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A1D20;
+}
+
+.faith-cart-fs__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faith-cart-fs__message {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #23272B;
+}
+
+.faith-cart-fs__highlight {
+  color: #D98A3C;
+  font-weight: 700;
+}
+
+.faith-cart-fs__bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.faith-cart-fs__track {
+  flex: 1 1 auto;
+  height: 12px !important;
+  min-height: 12px !important;
+  background-color: #E2DBD0 !important;
+  border-radius: 100px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.faith-cart-fs__fill {
+  display: block !important;
+  height: 100% !important;
+  min-height: 12px !important;
+  width: 0;
+  max-width: 100%;
+  border-radius: 100px !important;
+  background-color: #4A6B82 !important;
+  background: #4A6B82 !important;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.faith-cart-fs__fill--unlocked {
+  background-color: #4A6B82 !important;
+  background: #4A6B82 !important;
+}
+
+.faith-cart-fs__goal {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333940;
+  letter-spacing: 0.02em;
+}
+
+.cart-drawer__footer .faith-cart-fs,
+.cart-notification__free-shipping .faith-cart-fs {
+  margin: 0 0 1.2rem;
+}
+
+.cart-notification__free-shipping {
+  margin-top: 1rem;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-cart-fs__card {
+    padding: 1.2rem 1.3rem;
+    gap: 1.1rem;
+  }
+
+  .faith-cart-fs__message {
+    font-size: 1.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — Journal (Shopify Blog) editorial styling
+   -------------------------------------------------------------------------- */
+.faith-journal {
+  background: transparent;
+}
+
+.faith-journal__header {
+  max-width: 42rem;
+  margin: 0 auto 3.6rem;
+  text-align: center;
+}
+
+.faith-journal__eyebrow {
+  margin: 0 0 1rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-journal__title {
+  margin: 0 0 1.2rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-weight: 600;
+  font-size: clamp(3.2rem, 5vw, 4.8rem);
+  letter-spacing: 0.02em;
+  color: #232528;
+  line-height: 1.15;
+}
+
+.faith-journal__intro {
+  margin: 0 auto 2rem;
+  max-width: 34rem;
+  font-size: 1.55rem;
+  line-height: 1.6;
+  color: #64686D;
+}
+
+.faith-journal__rule {
+  width: 4.8rem;
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(196, 138, 87, 0.55);
+}
+
+.faith-journal .article-card .card__heading,
+.faith-journal .article-card .card__heading a {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: #232528;
+}
+
+.faith-journal .article-card .card__information {
+  padding-top: 1.2rem;
+}
+
+.article-template__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  color: #232528;
+}
+
+.article-template__content {
+  color: #3A3F44;
+  line-height: 1.75;
+}
+
+.article-template__back .article-template__link {
+  color: #31485C;
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — FAQ page accordion
+   -------------------------------------------------------------------------- */
+.faith-faq__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-faq__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.6rem;
+}
+
+.faith-faq__eyebrow {
+  margin: 0 0 1rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-faq__title {
+  margin: 0 0 1.2rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #232528;
+}
+
+.faith-faq__intro {
+  margin: 0 auto 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #64686D;
+}
+
+.faith-faq__groups-hint {
+  margin: 0 auto 2rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #7A8086;
+}
+
+.faith-faq__rule {
+  width: 4.8rem;
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(196, 138, 87, 0.55);
+}
+
+.faith-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Broader collapsible FAQ sections (live-theme IA, Faith visual language) */
+.faith-faq-group {
+  border: 1px solid rgba(35, 37, 40, 0.1);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.faith-faq-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.35rem 1.8rem;
+  cursor: pointer;
+  list-style: none;
+  background: #31485C;
+  color: #ffffff;
+}
+
+.faith-faq-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faith-faq-group__title {
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.faith-faq-group__icon {
+  position: relative;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+}
+
+.faith-faq-group__icon::before,
+.faith-faq-group__icon::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.faith-faq-group__icon::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.faith-faq-group__icon::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.faith-faq-group[open] .faith-faq-group__icon::after {
+  opacity: 0;
+}
+
+.faith-faq-group__items {
+  padding: 0 1.8rem;
+  background: #ffffff;
+}
+
+.faith-faq__category {
+  margin: 2.8rem 0 0.8rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-faq__category:first-child {
+  margin-top: 0;
+}
+
+.faith-faq-item {
+  border-bottom: 1px solid rgba(35, 37, 40, 0.12);
+}
+
+.faith-faq-group__items .faith-faq-item:last-child {
+  border-bottom: none;
+}
+
+.faith-faq-item__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  list-style: none;
+  color: #232528;
+}
+
+.faith-faq-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faith-faq-item__summary:hover .faith-faq-item__question {
+  color: #31485C;
+}
+
+.faith-faq-item__question {
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faith-faq-item__icon {
+  flex-shrink: 0;
+  width: 1.6rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #C48A57;
+  transition: transform 0.2s ease;
+}
+
+.faith-faq-item[open] .faith-faq-item__icon {
+  transform: rotate(45deg);
+}
+
+.faith-faq-item__answer {
+  padding: 0 0 1.8rem;
+}
+
+.faith-faq-item__answer-inner {
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: #4B5563;
+}
+
+.faith-faq-item__answer-inner a {
+  color: #31485C;
+  text-underline-offset: 3px;
+}
+
+.faith-faq__note {
+  margin: 3.2rem 0 0;
+  text-align: center;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #64686D;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-faq__inner {
+    padding: 0 2rem;
+  }
+
+  .faith-faq-item__question {
+    font-size: 1.45rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — Homepage FAQ (compact, reuses .faith-faq accordion)
+   -------------------------------------------------------------------------- */
+.faith-homepage-faq__header {
+  margin-bottom: 2.4rem;
+}
+
+.faith-homepage-faq__title {
+  font-size: clamp(2.6rem, 3.8vw, 3.6rem);
+}
+
+.faith-homepage-faq__intro {
+  font-size: 1.4rem;
+  max-width: 520px;
+}
+
+.faith-homepage-faq__cta {
+  margin-top: 2.8rem;
+  text-align: center;
+}
+
+.faith-homepage-faq__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1A1D20 !important;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(26, 29, 32, 0.45);
+  padding: 0.2rem 0;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.faith-homepage-faq__link:hover {
+  border-bottom-color: #1A1D20;
+}
+
+.faith-homepage-faq__link:focus-visible {
+  outline: 2px solid #1A1D20;
+  outline-offset: 4px;
+}
+
+.faith-faq-item__summary:focus-visible {
+  outline: 2px solid #1A1D20;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — AI Imagery Disclosure page
+   -------------------------------------------------------------------------- */
+.faith-disclosure__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-disclosure__header {
+  text-align: center;
+  margin: 0 auto 3.2rem;
+}
+
+.faith-disclosure__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-disclosure__title {
+  margin: 0 0 1.6rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #232528;
+}
+
+.faith-disclosure__rule {
+  width: 4.8rem;
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(196, 138, 87, 0.55);
+}
+
+.faith-disclosure__body {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: #4B5563;
+}
+
+.faith-disclosure__body p {
+  margin: 0 0 1.6rem;
+}
+
+.faith-disclosure__body p:last-child {
+  margin-bottom: 0;
+}
+
+.faith-disclosure__body h2,
+.faith-disclosure__body h3,
+.faith-disclosure__body h4 {
+  margin: 2.8rem 0 1rem;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-disclosure__body a {
+  color: #31485C;
+  text-underline-offset: 3px;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-disclosure__inner {
+    padding: 0 2rem;
+  }
+
+  .faith-disclosure__body {
+    font-size: 1.45rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — customer-facing Sitemap page
+   -------------------------------------------------------------------------- */
+.faith-sitemap__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-sitemap__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 4rem;
+}
+
+.faith-sitemap__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-sitemap__title {
+  margin: 0 0 1.2rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #232528;
+}
+
+.faith-sitemap__intro {
+  margin: 0 auto 2rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #64686D;
+}
+
+.faith-sitemap__rule {
+  width: 4.8rem;
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(196, 138, 87, 0.55);
+}
+
+.faith-sitemap__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-sitemap__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .faith-sitemap__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem;
+  }
+}
+
+.faith-sitemap__group-title {
+  margin: 0 0 1.6rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(35, 37, 40, 0.12);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+}
+
+.faith-sitemap__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.faith-sitemap__link {
+  color: #31485C;
+  text-decoration: none;
+  font-size: 1.45rem;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+}
+
+.faith-sitemap__link:hover {
+  color: #C48A57;
+  background-size: 100% 1px;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-sitemap__inner {
+    padding: 0 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Faith Real — shared informational / customer-service page system
+   Scoped to .faith-info-page only (plus allied faith-* editorial shells).
+   Does NOT retarget global h1/h2/p used on homepage, PDP, collections, cart.
+   -------------------------------------------------------------------------- */
+.faith-info-page {
+  background-color: #FAF8F5;
+  padding: 4.8rem 0 6.4rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .faith-info-page {
+    padding: 7.2rem 0 8.8rem;
+  }
+}
+
+.faith-info-page__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.faith-info-page__header {
+  text-align: center;
+  margin: 0 auto 3.2rem;
+}
+
+.faith-info-page__title {
+  margin: 0 0 1.6rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #232528;
+}
+
+.faith-info-page__rule {
+  width: 4.8rem;
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(196, 138, 87, 0.55);
+}
+
+.faith-info-page__body {
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: #4B5563;
+}
+
+.faith-info-page__body > *:first-child {
+  margin-top: 0;
+}
+
+.faith-info-page__body p {
+  margin: 0 0 1.6rem;
+}
+
+.faith-info-page__body p:last-child {
+  margin-bottom: 0;
+}
+
+.faith-info-page__body h2,
+.faith-info-page__body h3,
+.faith-info-page__body h4 {
+  margin: 2.8rem 0 1rem;
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6F8F8A;
+  line-height: 1.35;
+}
+
+.faith-info-page__body ul,
+.faith-info-page__body ol {
+  margin: 0 0 1.6rem;
+  padding-left: 1.4em;
+}
+
+.faith-info-page__body li {
+  margin: 0 0 0.6rem;
+}
+
+.faith-info-page__body li:last-child {
+  margin-bottom: 0;
+}
+
+.faith-info-page__body a {
+  color: #31485C;
+  text-underline-offset: 3px;
+}
+
+.faith-info-page__body strong {
+  color: #232528;
+}
+
+@media screen and (max-width: 749px) {
+  .faith-info-page {
+    padding: 4rem 0 5.6rem;
+  }
+
+  .faith-info-page__inner {
+    padding: 0 2rem;
+  }
+
+  .faith-info-page__header {
+    margin-bottom: 2.4rem;
+  }
+
+  .faith-info-page__body {
+    font-size: 1.45rem;
+  }
+}

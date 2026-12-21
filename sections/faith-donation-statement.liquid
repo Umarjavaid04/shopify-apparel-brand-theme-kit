@@ -1,0 +1,98 @@
+{%- if section.settings.show_statement -%}
+  {%- style -%}
+    .section-{{ section.id }}-donation {
+      background-color: {{ section.settings.bg_color | default: '#F4EBE2' }};
+      padding-top: {{ section.settings.padding_top | default: 36 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px;
+    }
+
+    @media screen and (max-width: 749px) {
+      .section-{{ section.id }}-donation {
+        padding-top: {{ section.settings.padding_top | times: 0.8 | round: 0 | default: 28 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.8 | round: 0 | default: 32 }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <section
+    class="faith-donation-statement section-{{ section.id }}-donation"
+    aria-labelledby="FaithDonationHeading-{{ section.id }}"
+  >
+    <div class="faith-donation-statement__inner faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-donation-statement__eyebrow" id="FaithDonationHeading-{{ section.id }}">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.statement != blank -%}
+        <p class="faith-donation-statement__text"{% if section.settings.eyebrow == blank %} id="FaithDonationHeading-{{ section.id }}"{% endif %}>
+          {{ section.settings.statement | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Donation Statement",
+  "tag": "section",
+  "class": "section-faith-donation",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_statement",
+      "label": "Show donation statement",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F4EBE2"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "GIVING WITH PURPOSE"
+    },
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "Donation statement",
+      "default": "A portion of our profits are donated to Samaritan's Purse. Samaritan's Purse stands ready to respond when disaster strikes, in Jesus' name."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Donation Statement"
+    }
+  ]
+}
+{% endschema %}

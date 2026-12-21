@@ -1,0 +1,402 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | default: 48 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 48 }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 | default: 36 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 | default: 36 }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- assign main_product = section.settings.featured_product -%}
+{%- assign main_product_url = section.settings.button_link | default: main_product.url | default: '/products/faith-cross-back-tshirt-with-logo-front-pocket' -%}
+
+<div class="faith-featured-look section-{{ section.id }}-padding" style="background-color: {{ section.settings.bg_color | default: '#FAF6F1' }};">
+  <div class="page-width faith-featured-look__container">
+    
+    <!-- Left Column: Story & CTA -->
+    <div class="faith-featured-look__story-col faith-reveal">
+      <h2 class="faith-featured-look__headline">
+        {{ section.settings.headline_1 | default: 'THE MESSAGE BEHIND' }}<br>
+        {{ section.settings.headline_2 | default: 'THE DESIGN.' }}
+      </h2>
+      
+      <div class="faith-featured-look__desc">
+        {%- if section.settings.story_text_1 != blank -%}
+          <p>{{ section.settings.story_text_1 }}</p>
+        {%- endif -%}
+        {%- if section.settings.story_text_2 != blank -%}
+          <p>{{ section.settings.story_text_2 }}</p>
+        {%- endif -%}
+      </div>
+
+      <a href="{{ main_product_url }}" class="faith-featured-look__btn-shop">
+        {{ section.settings.button_label | default: 'SHOP THIS TEE' }}
+      </a>
+    </div>
+
+    <!-- Center Column: Dual Front & Back Garment Media -->
+    <div class="faith-featured-look__garments-col faith-reveal faith-stagger-1">
+      <!-- Front View -->
+      <a href="{{ main_product_url }}" class="faith-garment-card">
+        {%- if section.settings.custom_front_image != blank -%}
+          {{
+            section.settings.custom_front_image
+            | image_url: width: 800
+            | image_tag: loading: 'lazy', class: 'faith-garment-card__img', alt: 'Front design'
+          }}
+        {%- elsif main_product != blank and main_product.images.size > 0 -%}
+          {{
+            main_product.images[0]
+            | image_url: width: 800
+            | image_tag: loading: 'lazy', class: 'faith-garment-card__img', alt: main_product.title
+          }}
+        {%- elsif section.settings.fallback_front_asset != blank -%}
+          <img
+            src="{{ section.settings.fallback_front_asset | asset_url }}"
+            alt="Front design"
+            class="faith-garment-card__img"
+            loading="lazy"
+            width="600"
+            height="800"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'faith-look-tee-front.jpg' | asset_url }}"
+            alt="Front design"
+            class="faith-garment-card__img"
+            loading="lazy"
+            width="600"
+            height="800"
+          >
+        {%- endif -%}
+      </a>
+
+      <!-- Back View -->
+      <a href="{{ main_product_url }}" class="faith-garment-card">
+        {%- if section.settings.custom_back_image != blank -%}
+          {{
+            section.settings.custom_back_image
+            | image_url: width: 800
+            | image_tag: loading: 'lazy', class: 'faith-garment-card__img', alt: 'Back design'
+          }}
+        {%- elsif main_product != blank and main_product.images.size > 1 -%}
+          {{
+            main_product.images[1]
+            | image_url: width: 800
+            | image_tag: loading: 'lazy', class: 'faith-garment-card__img', alt: main_product.title
+          }}
+        {%- elsif section.settings.fallback_back_asset != blank -%}
+          <img
+            src="{{ section.settings.fallback_back_asset | asset_url }}"
+            alt="Back design"
+            class="faith-garment-card__img"
+            loading="lazy"
+            width="600"
+            height="800"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'faith-look-tee-back.jpg' | asset_url }}"
+            alt="Back design"
+            class="faith-garment-card__img"
+            loading="lazy"
+            width="600"
+            height="800"
+          >
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Right Column: Complete the Look Recommendations -->
+    <div class="faith-featured-look__cross-col faith-reveal faith-stagger-2">
+      <h3 class="faith-featured-look__cross-title">{{ section.settings.complete_look_title | default: 'COMPLETE THE LOOK' }}</h3>
+      
+      <div class="faith-cross-list">
+        
+        <!-- Item 1 (Cap) -->
+        {%- assign item1_prod = section.settings.item_1_product -%}
+        {%- assign item1_title = section.settings.item_1_title | default: item1_prod.title | default: 'PRAY Embroidered Classic Dad Cap' -%}
+        {%- assign item1_link = section.settings.item_1_link | default: item1_prod.url | default: '/products/pray-embroidered-classic-dad-cap' -%}
+
+        <a href="{{ item1_link }}" class="faith-cross-item">
+          <div class="faith-cross-item__thumb">
+            {%- if section.settings.item_1_image != blank -%}
+              {{
+                section.settings.item_1_image
+                | image_url: width: 300
+                | image_tag: loading: 'lazy', alt: item1_title
+              }}
+            {%- elsif item1_prod != blank and item1_prod.featured_image != blank -%}
+              {{
+                item1_prod.featured_image
+                | image_url: width: 300
+                | image_tag: loading: 'lazy', alt: item1_title
+              }}
+            {%- elsif section.settings.item_1_fallback != blank -%}
+              <img src="{{ section.settings.item_1_fallback | asset_url }}" alt="{{ item1_title }}" loading="lazy" width="200" height="200">
+            {%- else -%}
+              <img src="{{ 'faith-look-cap-black.jpg' | asset_url }}" alt="{{ item1_title }}" loading="lazy" width="200" height="200">
+            {%- endif -%}
+          </div>
+          <div class="faith-cross-item__info">
+            <h4 class="faith-cross-item__title">{{ item1_title }}</h4>
+            <span class="faith-cross-item__price">
+              {%- if section.settings.item_1_price != blank -%}
+                {{ section.settings.item_1_price }}
+              {%- elsif item1_prod != blank -%}
+                {{ item1_prod.price | money }}
+              {%- else -%}
+                $25.99
+              {%- endif -%}
+            </span>
+          </div>
+        </a>
+
+        <!-- Item 2 (Outerwear / Hoodie) -->
+        {%- assign item2_prod = section.settings.item_2_product -%}
+        {%- assign item2_title = section.settings.item_2_title | default: item2_prod.title | default: 'Yahweh The Great I AM Hoodie' -%}
+        {%- assign item2_link = section.settings.item_2_link | default: item2_prod.url | default: '/products/yahweh-the-great-i-am-hoodie' -%}
+
+        <a href="{{ item2_link }}" class="faith-cross-item">
+          <div class="faith-cross-item__thumb">
+            {%- if section.settings.item_2_image != blank -%}
+              {{
+                section.settings.item_2_image
+                | image_url: width: 300
+                | image_tag: loading: 'lazy', alt: item2_title
+              }}
+            {%- elsif item2_prod != blank and item2_prod.featured_image != blank -%}
+              {{
+                item2_prod.featured_image
+                | image_url: width: 300
+                | image_tag: loading: 'lazy', alt: item2_title
+              }}
+            {%- elsif section.settings.item_2_fallback != blank -%}
+              <img src="{{ section.settings.item_2_fallback | asset_url }}" alt="{{ item2_title }}" loading="lazy" width="200" height="200">
+            {%- else -%}
+              <img src="{{ 'faith-look-hoodie-black.jpg' | asset_url }}" alt="{{ item2_title }}" loading="lazy" width="200" height="200">
+            {%- endif -%}
+          </div>
+          <div class="faith-cross-item__info">
+            <h4 class="faith-cross-item__title">{{ item2_title }}</h4>
+            <span class="faith-cross-item__price">
+              {%- if section.settings.item_2_price != blank -%}
+                {{ section.settings.item_2_price }}
+              {%- elsif item2_prod != blank -%}
+                {{ item2_prod.price | money }}
+              {%- else -%}
+                $49.99
+              {%- endif -%}
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "The Message Behind Design",
+  "tag": "section",
+  "class": "section-featured-look",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF6F1"
+    },
+    {
+      "type": "header",
+      "content": "Story & CTA (Left Column)"
+    },
+    {
+      "type": "text",
+      "id": "headline_1",
+      "label": "Headline Line 1",
+      "default": "THE MESSAGE BEHIND"
+    },
+    {
+      "type": "text",
+      "id": "headline_2",
+      "label": "Headline Line 2",
+      "default": "THE DESIGN."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_1",
+      "label": "Story Paragraph 1",
+      "default": "This design is a reminder that our identity is found in Jesus—not in the world around us."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_2",
+      "label": "Story Paragraph 2",
+      "default": "It's a daily declaration of who we belong to."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP THIS TEE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link URL"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured Store Product"
+    },
+    {
+      "type": "header",
+      "content": "Featured Garment Images (Center Column)"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_front_image",
+      "label": "Front View Image (Custom Upload)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_front_asset",
+      "label": "Front View Fallback Asset Filename",
+      "default": "faith-look-tee-front.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_back_image",
+      "label": "Back View Image (Custom Upload)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_back_asset",
+      "label": "Back View Fallback Asset Filename",
+      "default": "faith-look-tee-back.jpg"
+    },
+    {
+      "type": "header",
+      "content": "Complete The Look (Right Column)"
+    },
+    {
+      "type": "text",
+      "id": "complete_look_title",
+      "label": "Complete Look Title",
+      "default": "COMPLETE THE LOOK"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cross-Sell Item 1 (Cap)"
+    },
+    {
+      "type": "product",
+      "id": "item_1_product",
+      "label": "Item 1 Product (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 Title",
+      "default": "NOT BY SIGHT CAP"
+    },
+    {
+      "type": "text",
+      "id": "item_1_price",
+      "label": "Item 1 Price",
+      "default": "$28.00"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_1_image",
+      "label": "Item 1 Image"
+    },
+    {
+      "type": "text",
+      "id": "item_1_fallback",
+      "label": "Item 1 Fallback Asset Filename",
+      "default": "faith-look-cap-black.jpg"
+    },
+    {
+      "type": "url",
+      "id": "item_1_link",
+      "label": "Item 1 Link Destination"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cross-Sell Item 2 (Hoodie / Outerwear)"
+    },
+    {
+      "type": "product",
+      "id": "item_2_product",
+      "label": "Item 2 Product (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 Title",
+      "default": "FAITH FOR THE HARD DAYS HOODIE"
+    },
+    {
+      "type": "text",
+      "id": "item_2_price",
+      "label": "Item 2 Price",
+      "default": "$65.00"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_2_image",
+      "label": "Item 2 Image"
+    },
+    {
+      "type": "text",
+      "id": "item_2_fallback",
+      "label": "Item 2 Fallback Asset Filename",
+      "default": "faith-look-hoodie-black.jpg"
+    },
+    {
+      "type": "url",
+      "id": "item_2_link",
+      "label": "Item 2 Link Destination"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Message Behind Design"
+    }
+  ]
+}
+{% endschema %}

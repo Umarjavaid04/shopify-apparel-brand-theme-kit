@@ -1,0 +1,222 @@
+{%- if section.blocks.size > 0 -%}
+  {%- style -%}
+    .section-{{ section.id }}-showcase {
+      background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+      padding-top: {{ section.settings.padding_top | default: 60 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+    }
+
+    @media screen and (min-width: 990px) {
+      .section-{{ section.id }}-showcase {
+        padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+        padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="faith-story-showcase section-{{ section.id }}-showcase">
+    <div class="faith-story-showcase__inner">
+      
+      <!-- Section Header -->
+      <div class="faith-story-showcase__header faith-reveal">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="faith-story-showcase__eyebrow">
+            {{ section.settings.eyebrow }}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="faith-story-showcase__title">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.copy != blank -%}
+          <p class="faith-story-showcase__subtitle">
+            {{ section.settings.copy }}
+          </p>
+        {%- endif -%}
+      </div>
+
+      <!-- Stories Grid -->
+      <div class="faith-story-showcase__grid">
+        {%- for block in section.blocks -%}
+          <article class="faith-story-card faith-reveal faith-stagger-{{ forloop.index | modulo: 4 }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="faith-story-card__media">
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'faith-story-card__img',
+                    widths: '300, 500, 800',
+                    alt: block.settings.author_name | default: 'Community Story'
+                }}
+              </div>
+            {%- endif -%}
+
+            <div class="faith-story-card__content">
+              {%- if block.settings.story_title != blank -%}
+                <h3 class="faith-story-card__title">“{{ block.settings.story_title }}”</h3>
+              {%- endif -%}
+
+              {%- if block.settings.excerpt != blank -%}
+                <blockquote class="faith-story-card__excerpt">
+                  {{ block.settings.excerpt | newline_to_br }}
+                </blockquote>
+              {%- endif -%}
+
+              <div class="faith-story-card__author-meta">
+                {%- if block.settings.author_name != blank -%}
+                  <span class="faith-story-card__author-name">{{ block.settings.author_name }}</span>
+                {%- endif -%}
+                {%- if block.settings.author_location != blank -%}
+                  <span class="faith-story-card__author-location">{{ block.settings.author_location }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.link_url != blank and block.settings.link_label != blank -%}
+                <div class="faith-story-card__link-wrap">
+                  <a href="{{ block.settings.link_url }}" class="faith-story-card__link">
+                    <span>{{ block.settings.link_label }}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Share Story — Showcase",
+  "tag": "section",
+  "class": "section-share-story-showcase",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "This section only displays on the page when real approved story blocks are added below. When empty, nothing is rendered."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "COMMUNITY STORIES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Voices From The Community"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting Copy",
+      "default": "Real testimonies and reflections shared by members of the Faith Real community."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Approved Story",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer Photo (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name / Initial",
+          "default": "Community Member"
+        },
+        {
+          "type": "text",
+          "id": "author_location",
+          "label": "Location / Note (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "story_title",
+          "label": "Story Title or Theme"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Story Excerpt / Quote"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Full Story Link (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Label",
+          "default": "Read Full Story"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Share Story — Showcase"
+    }
+  ]
+}
+{% endschema %}

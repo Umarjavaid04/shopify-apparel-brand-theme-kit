@@ -1,0 +1,257 @@
+{% comment %}
+  Faith Real Apparel - Premium Mobile Drawer Navigation
+  Strictly modeled after approved 2-view reference design.
+{% endcomment %}
+
+<div class="faith-mobile-drawer" id="FaithMobileDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+  <div class="faith-mobile-drawer__backdrop" id="FaithDrawerBackdrop" tabindex="-1"></div>
+  
+  <div class="faith-mobile-drawer__panel">
+    
+    <!-- PRIMARY DRAWER VIEW -->
+    <div class="faith-mobile-drawer__view faith-mobile-drawer__view--primary" id="FaithDrawerViewPrimary">
+      
+      <!-- Drawer Top Bar -->
+      <div class="faith-mobile-drawer__header">
+        <button type="button" class="faith-mobile-drawer__close-btn" id="FaithDrawerCloseBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        
+        <div class="faith-mobile-drawer__header-actions">
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="faith-mobile-drawer__action-link"
+            aria-label="{% if customer %}Account{% else %}Account login{% endif %}"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <a href="{{ routes.cart_url }}" class="faith-mobile-drawer__action-link" aria-label="Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            {%- if cart.item_count > 0 -%}
+              <span class="faith-mobile-drawer__cart-badge">{{ cart.item_count }}</span>
+            {%- endif -%}
+          </a>
+        </div>
+      </div>
+
+      <!-- Drawer Main Navigation Rows -->
+      <nav class="faith-mobile-drawer__nav">
+        <ul class="faith-mobile-drawer__list" role="list">
+          <!-- Shop Trigger -->
+          <li class="faith-mobile-drawer__item">
+            <button type="button" class="faith-mobile-drawer__link faith-mobile-drawer__link--btn" id="FaithDrawerShopTrigger">
+              <span>Shop</span>
+              <span class="faith-mobile-drawer__icon-plus" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <!-- Best Sellers -->
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.link_bestsellers | default: '/collections/all' }}" class="faith-mobile-drawer__link">
+              <span>Best Sellers</span>
+            </a>
+          </li>
+          <!-- Gifts Trigger -->
+          <li class="faith-mobile-drawer__item">
+            <button type="button" class="faith-mobile-drawer__link faith-mobile-drawer__link--btn" id="FaithDrawerGiftsTrigger">
+              <span>Gifts</span>
+              <span class="faith-mobile-drawer__icon-plus" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <!-- Gift Card (top-level) -->
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.link_giftcard | default: '/collections/gift-card' }}" class="faith-mobile-drawer__link">
+              <span>Gift Card</span>
+            </a>
+          </li>
+          <!-- Our Story -->
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.link_ourstory | default: '/pages/about-us' }}" class="faith-mobile-drawer__link">
+              <span>OUR STORY</span>
+            </a>
+          </li>
+          <!-- Journal -->
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.link_journal | default: '/blogs/news' }}" class="faith-mobile-drawer__link">
+              <span>Journal</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Drawer Bottom Brand Statement -->
+      <div class="faith-mobile-drawer__footer">
+        <div class="faith-mobile-drawer__botanical" aria-hidden="true">
+          <svg width="20" height="30" viewBox="0 0 24 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 36V2M12 36C12 28 6 22 2 20M12 28C12 22 18 17 22 15M12 20C12 15 7 11 3 9M12 12C12 8 17 5 21 3M12 2C12 2 11 0 10 0" stroke="#6F8F8A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="faith-mobile-drawer__tagline">
+          {{ section.settings.drawer_tagline | default: 'Wear your faith with purpose.' }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SECONDARY SUBMENU VIEW: SHOP CATEGORIES -->
+    <div class="faith-mobile-drawer__view faith-mobile-drawer__view--submenu" id="FaithDrawerViewShop" aria-hidden="true">
+      
+      <!-- Submenu Header Row: Back Arrow + Title + Close -->
+      <div class="faith-mobile-drawer__header faith-mobile-drawer__header--submenu">
+        <button type="button" class="faith-mobile-drawer__back-btn" id="FaithDrawerBackBtn" aria-label="Back to main navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="faith-mobile-drawer__back-title">Shop</span>
+        </button>
+
+        <button type="button" class="faith-mobile-drawer__close-btn" id="FaithDrawerSubCloseBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Category Links with Subcategory Accordions -->
+      <nav class="faith-mobile-drawer__nav">
+        <ul class="faith-mobile-drawer__list" role="list">
+          <!-- Shirts Accordion -->
+          <li class="faith-mobile-drawer__item faith-mobile-drawer__item--accordion">
+            <div class="faith-mobile-drawer__accordion-header">
+              <a href="{{ section.settings.cat_link_1 | default: '/collections/shirts' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub faith-mobile-drawer__link--parent">
+                <span>Shirts</span>
+              </a>
+              <button type="button" class="faith-mobile-drawer__accordion-toggle" aria-expanded="false" aria-label="Toggle Shirts subcategories">
+                <span class="faith-mobile-drawer__icon-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+            <ul class="faith-mobile-drawer__sublist" role="list">
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/t-shirts" class="faith-mobile-drawer__sublink">T-Shirts</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/long-sleeve-t-shirts" class="faith-mobile-drawer__sublink">Long Sleeve T-Shirts</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/polo-shirts" class="faith-mobile-drawer__sublink">Polo Shirts</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/waffle-knit" class="faith-mobile-drawer__sublink">Waffle Knit</a>
+              </li>
+            </ul>
+          </li>
+          
+          <!-- Sweatshirts & Outerwear Accordion -->
+          <li class="faith-mobile-drawer__item faith-mobile-drawer__item--accordion">
+            <div class="faith-mobile-drawer__accordion-header">
+              <a href="{{ section.settings.cat_link_2 | default: '/collections/sweatshirts-outerwear' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub faith-mobile-drawer__link--parent">
+                <span>Sweatshirts &amp; Outerwear</span>
+              </a>
+              <button type="button" class="faith-mobile-drawer__accordion-toggle" aria-expanded="false" aria-label="Toggle Sweatshirts and Outerwear subcategories">
+                <span class="faith-mobile-drawer__icon-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+            <ul class="faith-mobile-drawer__sublist" role="list">
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/sweatshirts" class="faith-mobile-drawer__sublink">Sweatshirts</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/hoodies" class="faith-mobile-drawer__sublink">Hoodies</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/vest" class="faith-mobile-drawer__sublink">Vest</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.cat_link_3 | default: '/collections/caps' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub">
+              <span>Caps</span>
+              <span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+
+          <!-- Jewelry Accordion -->
+          <li class="faith-mobile-drawer__item faith-mobile-drawer__item--accordion">
+            <div class="faith-mobile-drawer__accordion-header">
+              <a href="{{ section.settings.cat_link_4 | default: '/collections/jewelry' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub faith-mobile-drawer__link--parent">
+                <span>Jewelry</span>
+              </a>
+              <button type="button" class="faith-mobile-drawer__accordion-toggle" aria-expanded="false" aria-label="Toggle Jewelry subcategories">
+                <span class="faith-mobile-drawer__icon-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+            <ul class="faith-mobile-drawer__sublist" role="list">
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/necklace" class="faith-mobile-drawer__sublink">Necklaces</a>
+              </li>
+              <li class="faith-mobile-drawer__subitem">
+                <a href="{{ routes.collections_url }}/bracelet" class="faith-mobile-drawer__sublink">Bracelets</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="faith-mobile-drawer__item">
+            <a href="{{ section.settings.cat_link_5 | default: '/collections/gifts-1' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub">
+              <span>Gifts</span>
+              <span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <!-- TERTIARY SUBMENU VIEW: GIFTS CATEGORIES -->
+    <div class="faith-mobile-drawer__view faith-mobile-drawer__view--submenu" id="FaithDrawerViewGifts" aria-hidden="true">
+      
+      <!-- Submenu Header Row: Back Arrow + Title + Close -->
+      <div class="faith-mobile-drawer__header faith-mobile-drawer__header--submenu">
+        <button type="button" class="faith-mobile-drawer__back-btn" id="FaithDrawerGiftsBackBtn" aria-label="Back to main navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="faith-mobile-drawer__back-title">Gifts</span>
+        </button>
+
+        <button type="button" class="faith-mobile-drawer__close-btn" id="FaithDrawerGiftsCloseBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Gifts Category Links — sourced from Shopify Navigation (main menu → Gifts) -->
+      <nav class="faith-mobile-drawer__nav">
+        <ul class="faith-mobile-drawer__list" role="list">
+          <li class="faith-mobile-drawer__item faith-mobile-drawer__item--featured">
+            <a href="{{ section.settings.link_gifts | default: '/collections/gifts-1' }}" class="faith-mobile-drawer__link faith-mobile-drawer__link--sub faith-mobile-drawer__link--all">
+              <span>Shop All Gifts</span>
+              <span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          {% render 'faith-gifts-children',
+            item_class: 'faith-mobile-drawer__item',
+            link_class: 'faith-mobile-drawer__link faith-mobile-drawer__link--sub',
+            show_arrow: true
+          %}
+        </ul>
+      </nav>
+
+    </div>
+
+  </div>
+</div>

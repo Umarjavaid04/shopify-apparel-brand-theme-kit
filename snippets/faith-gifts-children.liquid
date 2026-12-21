@@ -1,0 +1,79 @@
+{% comment %}
+  Renders GIFTS submenu children from Shopify Navigation (main menu → Gifts → links).
+  Falls back to a safe static list if the menu parent/children are unavailable.
+
+  Accepts:
+  - link_class: {String} CSS class(es) for each child <a>
+  - item_class: {String} CSS class(es) for each child <li>
+  - show_arrow: {Boolean} render trailing arrow (mobile drawer)
+{% endcomment %}
+{%- liquid
+  assign gifts_menu_handle = section.settings.menu | default: 'main-menu'
+  assign gifts_menu = linklists[gifts_menu_handle]
+  assign gifts_parent = blank
+
+  if gifts_menu != blank
+    for link in gifts_menu.links
+      assign link_title_down = link.title | downcase | strip
+      if link_title_down == 'gifts' or link_title_down == 'gift'
+        assign gifts_parent = link
+        break
+      endif
+    endfor
+  endif
+
+  assign gifts_link_class = link_class | default: 'faith-gifts-dropdown__link'
+  assign gifts_item_class = item_class | default: 'faith-gifts-dropdown__item'
+-%}
+
+{%- if gifts_parent != blank and gifts_parent.links.size > 0 -%}
+  {%- for child in gifts_parent.links -%}
+    {%- assign child_title_down = child.title | downcase | strip -%}
+    {%- comment -%} Keep Gift Card as a separate top-level nav item; never nest it here. {%- endcomment -%}
+    {%- if child_title_down == 'gift card' or child_title_down == 'gift cards' -%}
+      {%- continue -%}
+    {%- endif -%}
+    <li class="{{ gifts_item_class }}">
+      <a href="{{ child.url }}" class="{{ gifts_link_class }}">
+        {%- if show_arrow -%}
+          <span>{{ child.title | escape }}</span>
+          <span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>
+        {%- else -%}
+          {{ child.title | escape }}
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- else -%}
+  {%- comment -%} Fallback mirrors current Shopify Navigation Gifts children if menu lookup fails. {%- endcomment -%}
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/candle" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Candles</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Candles{%- endif -%}
+    </a>
+  </li>
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/journals" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Journals</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Journals{%- endif -%}
+    </a>
+  </li>
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/mouse-pads" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Mouse Pads</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Mouse Pads{%- endif -%}
+    </a>
+  </li>
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/mugs-tumblers" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Mugs &amp; Tumblers</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Mugs &amp; Tumblers{%- endif -%}
+    </a>
+  </li>
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/ornaments" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Ornaments</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Ornaments{%- endif -%}
+    </a>
+  </li>
+  <li class="{{ gifts_item_class }}">
+    <a href="{{ routes.collections_url }}/tote-bag" class="{{ gifts_link_class }}">
+      {%- if show_arrow -%}<span>Tote Bag</span><span class="faith-mobile-drawer__arrow" aria-hidden="true">→</span>{%- else -%}Tote Bag{%- endif -%}
+    </a>
+  </li>
+{%- endif -%}

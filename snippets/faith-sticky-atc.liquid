@@ -1,0 +1,425 @@
+{%- comment -%}
+  Faith Real Apparel - Floating Sticky Add to Cart Bar
+  Appears when scrolling past the main hero buy button on PDP.
+  Fully synchronized with selected variant, price, swatches, and cart drawer/badge.
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<style>
+  .faith-sticky-atc {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, calc(100% + 50px));
+    z-index: 999;
+    width: calc(100% - 36px);
+    max-width: 820px;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 50px;
+    box-shadow: 0 14px 40px -6px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.04);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    font-family: var(--font-body-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  }
+
+  .faith-sticky-atc.is-visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .faith-sticky-atc__inner {
+    width: 100%;
+    padding: 8px 12px 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Left: Media + Info */
+  .faith-sticky-atc__product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .faith-sticky-atc__media {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #FAF8F5;
+    border: 1px solid #ECE7DF;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .faith-sticky-atc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .faith-sticky-atc__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .faith-sticky-atc__title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1F2937;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px;
+  }
+
+  .faith-sticky-atc__variant {
+    font-size: 12px;
+    color: #6B7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px;
+  }
+
+  /* Right: Price + Add to Cart Button */
+  .faith-sticky-atc__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .faith-sticky-atc__price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F2937;
+    white-space: nowrap;
+  }
+
+  .faith-sticky-atc__btn {
+    background-color: #4E6B82;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 10px 26px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    height: 42px;
+    box-shadow: 0 2px 8px rgba(78, 107, 130, 0.25);
+  }
+
+  .faith-sticky-atc__btn:hover:not(:disabled) {
+    background-color: #3C5467;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(78, 107, 130, 0.35);
+  }
+
+  .faith-sticky-atc__btn:disabled {
+    background-color: #9CA3AF;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .faith-sticky-atc__btn-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: faithRotate 0.8s linear infinite;
+  }
+
+  @keyframes faithRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Mobile Tweaks */
+  @media screen and (max-width: 749px) {
+    .faith-sticky-atc {
+      bottom: 14px;
+      width: calc(100% - 20px);
+      border-radius: 40px;
+    }
+
+    .faith-sticky-atc__inner {
+      padding: 6px 10px 6px 8px;
+      gap: 10px;
+    }
+    
+    .faith-sticky-atc__media {
+      width: 40px;
+      height: 40px;
+    }
+
+    .faith-sticky-atc__title {
+      font-size: 12px;
+      max-width: 115px;
+    }
+
+    .faith-sticky-atc__variant {
+      font-size: 11px;
+      max-width: 115px;
+    }
+
+    .faith-sticky-atc__actions {
+      gap: 10px;
+    }
+
+    .faith-sticky-atc__price {
+      font-size: 13.5px;
+    }
+
+    .faith-sticky-atc__btn {
+      padding: 8px 16px;
+      font-size: 11px;
+      min-width: 96px;
+      height: 36px;
+      border-radius: 30px;
+    }
+  }
+</style>
+
+<div id="FaithStickyATC" class="faith-sticky-atc" data-product-id="{{ product.id }}" aria-hidden="true">
+  <div class="faith-sticky-atc__inner">
+    
+    <!-- Left Info -->
+    <div class="faith-sticky-atc__product">
+      <div class="faith-sticky-atc__media">
+        {%- assign initial_img = current_variant.featured_image | default: product.featured_image -%}
+        <img
+          id="FaithStickyATCImg"
+          src="{{ initial_img | image_url: width: 140 }}"
+          alt="{{ product.title | escape }}"
+          width="52"
+          height="52"
+          loading="lazy"
+        >
+      </div>
+      <div class="faith-sticky-atc__meta">
+        <span class="faith-sticky-atc__title">{{ product.title }}</span>
+        <span id="FaithStickyATCVariant" class="faith-sticky-atc__variant">
+          {%- unless product.has_only_default_variant -%}
+            {{ current_variant.title }}
+          {%- endunless -%}
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="faith-sticky-atc__actions">
+      <div class="faith-sticky-atc__price" id="FaithStickyATCPrice">
+        {{ current_variant.price | money }}
+      </div>
+
+      <button
+        type="button"
+        class="faith-sticky-atc__btn"
+        id="FaithStickyATCBtn"
+        data-variant-id="{{ current_variant.id }}"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span class="faith-sticky-atc__btn-text" id="FaithStickyATCText">
+          {%- if current_variant.available -%}
+            ADD TO CART
+          {%- else -%}
+            SOLD OUT
+          {%- endif -%}
+        </span>
+        <span class="faith-sticky-atc__btn-loading" id="FaithStickyATCLoader" style="display:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-linecap="round"></path></svg>
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initStickyATC() {
+      const stickyBar = document.getElementById('FaithStickyATC');
+      if (!stickyBar) return;
+
+      const mainBuyButton = document.querySelector('.product-form__submit, [name="add"], .faith-product-buy-buttons');
+      const stickyBtn = document.getElementById('FaithStickyATCBtn');
+      const stickyText = document.getElementById('FaithStickyATCText');
+      const stickyLoader = document.getElementById('FaithStickyATCLoader');
+      const stickyVariantEl = document.getElementById('FaithStickyATCVariant');
+      const stickyPriceEl = document.getElementById('FaithStickyATCPrice');
+      const stickyImg = document.getElementById('FaithStickyATCImg');
+
+      // Product variants JSON lookup
+      const variantsData = {{ product.variants | json }};
+
+      // 1. Visibility on scroll
+      if (mainBuyButton && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            // When main buy button is NOT intersecting (scrolled past), show sticky bar
+            if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
+              stickyBar.classList.add('is-visible');
+              stickyBar.setAttribute('aria-hidden', 'false');
+            } else {
+              stickyBar.classList.remove('is-visible');
+              stickyBar.setAttribute('aria-hidden', 'true');
+            }
+          });
+        }, {
+          rootMargin: '0px 0px 0px 0px',
+          threshold: 0.1
+        });
+        observer.observe(mainBuyButton);
+      } else {
+        // Fallback scroll listener
+        window.addEventListener('scroll', () => {
+          const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+          if (scrollY > 550) {
+            stickyBar.classList.add('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'false');
+          } else {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+          }
+        }, { passive: true });
+      }
+
+      // 2. Synchronize selected variant with main product form
+      function syncSelectedVariant(variantId) {
+        if (!variantId || !variantsData) return;
+        const matched = variantsData.find(v => v.id.toString() === variantId.toString());
+        if (!matched) return;
+
+        if (stickyBtn) {
+          stickyBtn.dataset.variantId = matched.id;
+          if (matched.available) {
+            stickyBtn.removeAttribute('disabled');
+            if (stickyText) stickyText.textContent = 'ADD TO CART';
+          } else {
+            stickyBtn.setAttribute('disabled', 'disabled');
+            if (stickyText) stickyText.textContent = 'SOLD OUT';
+          }
+        }
+
+        if (stickyVariantEl && matched.title && matched.title !== 'Default Title') {
+          stickyVariantEl.textContent = matched.title;
+        }
+
+        if (stickyPriceEl && matched.price) {
+          const formatted = (matched.price / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+          stickyPriceEl.textContent = formatted;
+        }
+
+        if (stickyImg && matched.featured_image && matched.featured_image.src) {
+          stickyImg.src = matched.featured_image.src;
+        }
+      }
+
+      // Listen to form input ID changes
+      const mainIdInput = document.querySelector('form[action*="/cart/add"] input[name="id"]');
+      if (mainIdInput) {
+        const observer = new MutationObserver(() => syncSelectedVariant(mainIdInput.value));
+        observer.observe(mainIdInput, { attributes: true, attributeFilter: ['value'] });
+      }
+
+      // Also listen to change events on option inputs / variant selectors
+      document.addEventListener('change', (e) => {
+        if (e.target && (e.target.closest('variant-radios') || e.target.closest('variant-selects') || e.target.name === 'id')) {
+          setTimeout(() => {
+            const currentInput = document.querySelector('form[action*="/cart/add"] input[name="id"]');
+            if (currentInput) syncSelectedVariant(currentInput.value);
+          }, 60);
+        }
+      });
+
+      // 3. Handle Sticky Add to Cart Click (Instant AJAX)
+      if (stickyBtn) {
+        stickyBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const variantId = stickyBtn.dataset.variantId;
+          if (!variantId) return;
+
+          stickyBtn.disabled = true;
+          if (stickyText) stickyText.style.display = 'none';
+          if (stickyLoader) stickyLoader.style.display = 'inline-flex';
+
+          try {
+            const response = await fetch('/cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                items: [{ id: parseInt(variantId, 10), quantity: 1 }]
+              })
+            });
+
+            if (response.ok) {
+              if (stickyLoader) stickyLoader.style.display = 'none';
+              if (stickyText) {
+                stickyText.textContent = 'ADDED ✓';
+                stickyText.style.display = 'inline';
+              }
+
+              // Update cart count badge & free shipping progress bar
+              if (typeof window.faithSyncCartState === 'function') {
+                window.faithSyncCartState();
+              }
+
+              // If Dawn cart notification / drawer exists, trigger it
+              const cartNotification = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+              if (cartNotification && typeof cartNotification.renderContents === 'function') {
+                const updatedCart = await (await fetch('/cart.js')).json();
+                cartNotification.renderContents(updatedCart);
+              }
+
+              setTimeout(() => {
+                if (stickyText) stickyText.textContent = 'ADD TO CART';
+                stickyBtn.disabled = false;
+              }, 1800);
+            } else {
+              throw new Error('Add to cart failed');
+            }
+          } catch (err) {
+            console.error('Sticky ATC Error:', err);
+            if (stickyLoader) stickyLoader.style.display = 'none';
+            if (stickyText) {
+              stickyText.textContent = 'ADD TO CART';
+              stickyText.style.display = 'inline';
+            }
+            stickyBtn.disabled = false;
+          }
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStickyATC);
+    } else {
+      initStickyATC();
+    }
+  })();
+</script>

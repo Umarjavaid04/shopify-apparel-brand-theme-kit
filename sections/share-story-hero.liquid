@@ -1,0 +1,164 @@
+{%- style -%}
+  .section-{{ section.id }}-hero {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-hero {
+      padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="faith-story-hero section-{{ section.id }}-hero" aria-label="{{ section.settings.heading | default: 'Your Story Matters' }}">
+  <div class="faith-story-hero__inner {% if section.settings.image != blank %}faith-story-hero__inner--with-image{% else %}faith-story-hero__inner--text-only{% endif %}">
+    
+    <!-- Content Column -->
+    <div class="faith-story-hero__content faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-story-hero__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="faith-story-hero__title">
+          {{ section.settings.heading }}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.copy != blank -%}
+        <div class="faith-story-hero__copy">
+          {{ section.settings.copy | newline_to_br }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <div class="faith-story-hero__action">
+          <a href="{{ section.settings.cta_anchor | default: '#ShareStoryForm' }}" class="faith-story-btn faith-story-btn--primary">
+            <span>{{ section.settings.cta_label }}</span>
+            <span class="faith-story-btn__arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Optional Image Column -->
+    {%- if section.settings.image != blank -%}
+      <div class="faith-story-hero__media-col faith-reveal faith-stagger-1">
+        <div class="faith-story-hero__image-wrap">
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              class: 'faith-story-hero__img',
+              widths: '400, 600, 800, 1000, 1400',
+              alt: section.settings.heading | default: 'Faith Real Stories'
+          }}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Share Story — Hero",
+  "tag": "section",
+  "class": "section-share-story-hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FAITH REAL STORIES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Story Matters."
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting Copy",
+      "default": "Faith isn’t lived in theory. It’s lived through real moments, quiet seasons, perseverance, and genuine encouragement. Your journey has the power to uplift someone walking a similar path."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Button Label",
+      "default": "SHARE YOUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "cta_anchor",
+      "label": "CTA Anchor Link",
+      "default": "#ShareStoryForm"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "presets": [
+    {
+      "name": "Share Story — Hero"
+    }
+  ]
+}
+{% endschema %}

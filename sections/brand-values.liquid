@@ -1,0 +1,157 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | default: 44 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 44 }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 | default: 32 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 | default: 32 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="faith-editorial-values section-{{ section.id }}-padding" style="background-color: {{ section.settings.bg_color | default: '#C4D5E5' }};">
+  <div class="faith-editorial-values__container">
+    
+    <!-- Left Lead Column: Heading + Subtext -->
+    <div class="faith-editorial-values__main faith-reveal">
+      <h2 class="faith-editorial-values__heading">
+        {{ section.settings.heading_line_1 | default: 'MORE THAN' }}<br>
+        {{ section.settings.heading_line_2 | default: 'CHRISTIAN APPAREL.' }}
+      </h2>
+      {%- if section.settings.subtext != blank -%}
+        <p class="faith-editorial-values__subtext">
+          {{ section.settings.subtext | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Right 3 Value Pillars with Vertical Dividing Lines -->
+    <div class="faith-editorial-values__pillars">
+      <div class="faith-editorial-pillar faith-reveal faith-stagger-1">
+        <h3 class="faith-editorial-pillar__title">{{ section.settings.pillar_1_title | default: 'PURPOSE' }}</h3>
+        <p class="faith-editorial-pillar__desc">{{ section.settings.pillar_1_desc | default: 'Every piece has meaning. Every message has intention.' }}</p>
+      </div>
+
+      <div class="faith-editorial-pillar faith-editorial-pillar--divider faith-reveal faith-stagger-2">
+        <h3 class="faith-editorial-pillar__title">{{ section.settings.pillar_2_title | default: 'QUALITY' }}</h3>
+        <p class="faith-editorial-pillar__desc">{{ section.settings.pillar_2_desc | default: 'Premium fabrics. Careful details. Made to last.' }}</p>
+      </div>
+
+      <div class="faith-editorial-pillar faith-editorial-pillar--divider faith-reveal faith-stagger-3">
+        <h3 class="faith-editorial-pillar__title">{{ section.settings.pillar_3_title | default: 'EVERYDAY FAITH' }}</h3>
+        <p class="faith-editorial-pillar__desc">{{ section.settings.pillar_3_desc | default: 'Designed for real life. To wear your faith wherever you go.' }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "More Than Apparel",
+  "tag": "section",
+  "class": "section-faith-values",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#C4D5E5"
+    },
+    {
+      "type": "header",
+      "content": "Main Heading & Subtext"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "MORE THAN"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "CHRISTIAN APPAREL."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Supporting Subtext",
+      "default": "Each design is created to encourage the person wearing it and naturally open meaningful conversations."
+    },
+    {
+      "type": "header",
+      "content": "Brand Pillars"
+    },
+    {
+      "type": "text",
+      "id": "pillar_1_title",
+      "label": "Pillar 1 Title",
+      "default": "PURPOSE"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_1_desc",
+      "label": "Pillar 1 Description",
+      "default": "Every piece has meaning. Every message has intention."
+    },
+    {
+      "type": "text",
+      "id": "pillar_2_title",
+      "label": "Pillar 2 Title",
+      "default": "QUALITY"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_2_desc",
+      "label": "Pillar 2 Description",
+      "default": "Premium fabrics. Careful details. Made to last."
+    },
+    {
+      "type": "text",
+      "id": "pillar_3_title",
+      "label": "Pillar 3 Title",
+      "default": "EVERYDAY FAITH"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_3_desc",
+      "label": "Pillar 3 Description",
+      "default": "Designed for real life. To wear your faith wherever you go."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 44
+    }
+  ],
+  "presets": [
+    {
+      "name": "More Than Apparel"
+    }
+  ]
+}
+{% endschema %}

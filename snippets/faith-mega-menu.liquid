@@ -1,0 +1,313 @@
+{% comment %}
+  Faith Real Apparel - Premium Desktop Mega Menu Component
+  Strictly modeled after approved reference design.
+  Fully configurable from Shopify Theme Editor:
+  - Dynamic 2-feature, 1-feature, and 0-feature layout calculation
+  - Independent Women & Men featured block and button toggles
+  - Custom brand icon / SVG upload with exact hand-drawn leaf fallback
+  - Editable two-line brand signature with toggle
+{% endcomment %}
+
+{%- liquid
+  assign show_women = false
+  if section.settings.show_featured_women != false
+    if section.settings.tile_women_image != blank
+      assign show_women = true
+    else
+      # Default fallback to existing store asset so current design stays visible until merchant uploads
+      assign show_women = true
+    endif
+  endif
+
+  assign show_men = false
+  if section.settings.show_featured_men != false
+    if section.settings.tile_men_image != blank
+      assign show_men = true
+    else
+      # Default fallback to existing store asset so current design stays visible until merchant uploads
+      assign show_men = true
+    endif
+  endif
+
+  assign features_count = 0
+  if show_women
+    assign features_count = features_count | plus: 1
+  endif
+  if show_men
+    assign features_count = features_count | plus: 1
+  endif
+-%}
+
+<div
+  class="faith-mega-menu faith-mega-menu--features-{{ features_count }}"
+  id="FaithMegaMenu"
+  aria-hidden="true"
+  role="region"
+  aria-label="Shop Category Menu"
+>
+  <div class="faith-mega-menu__inner">
+
+    <!-- ===== COLUMN 1: Shop By Category ===== -->
+    <div class="faith-mega-menu__col faith-mega-menu__col--categories">
+      <p class="faith-mega-menu__col-title">
+        {{ section.settings.mega_col1_title | default: 'SHOP BY CATEGORY' }}
+      </p>
+      <ul class="faith-mega-menu__link-list" role="list">
+        <!-- Shirts (Parent + Subcategories) -->
+        <li class="faith-mega-menu__link-item faith-mega-menu__link-item--has-children">
+          <a href="{{ section.settings.cat_link_1 | default: '/collections/shirts' }}" class="faith-mega-menu__link">
+            <span class="faith-mega-menu__link-text">{{ section.settings.cat_title_1 | default: 'Shirts' }}</span>
+            <span class="faith-mega-menu__link-arrow" aria-hidden="true">→</span>
+          </a>
+          <ul class="faith-mega-menu__sublink-list" role="list">
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/t-shirts" class="faith-mega-menu__sublink">T-Shirts</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/long-sleeve-t-shirts" class="faith-mega-menu__sublink">Long Sleeve T-Shirts</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/polo-shirts" class="faith-mega-menu__sublink">Polo Shirts</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/waffle-knit" class="faith-mega-menu__sublink">Waffle Knit</a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Sweatshirts & Outerwear (Parent + Subcategories) -->
+        <li class="faith-mega-menu__link-item faith-mega-menu__link-item--has-children">
+          <a href="{{ section.settings.cat_link_2 | default: '/collections/sweatshirts-outerwear' }}" class="faith-mega-menu__link">
+            <span class="faith-mega-menu__link-text">{{ section.settings.cat_title_2 | default: 'Sweatshirts & Outerwear' }}</span>
+            <span class="faith-mega-menu__link-arrow" aria-hidden="true">→</span>
+          </a>
+          <ul class="faith-mega-menu__sublink-list" role="list">
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/sweatshirts" class="faith-mega-menu__sublink">Sweatshirts</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/hoodies" class="faith-mega-menu__sublink">Hoodies</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/vest" class="faith-mega-menu__sublink">Vest</a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Caps -->
+        <li class="faith-mega-menu__link-item">
+          <a href="{{ section.settings.cat_link_3 | default: '/collections/caps' }}" class="faith-mega-menu__link">
+            <span class="faith-mega-menu__link-text">{{ section.settings.cat_title_3 | default: 'Caps' }}</span>
+            <span class="faith-mega-menu__link-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- Jewelry (Parent + Subcategories) -->
+        <li class="faith-mega-menu__link-item faith-mega-menu__link-item--has-children">
+          <a href="{{ section.settings.cat_link_4 | default: '/collections/jewelry' }}" class="faith-mega-menu__link">
+            <span class="faith-mega-menu__link-text">{{ section.settings.cat_title_4 | default: 'Jewelry' }}</span>
+            <span class="faith-mega-menu__link-arrow" aria-hidden="true">→</span>
+          </a>
+          <ul class="faith-mega-menu__sublink-list" role="list">
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/necklace" class="faith-mega-menu__sublink">Necklaces</a>
+            </li>
+            <li class="faith-mega-menu__sublink-item">
+              <a href="{{ routes.collections_url }}/bracelet" class="faith-mega-menu__sublink">Bracelets</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== VERTICAL DIVIDER 1 ===== -->
+    <div class="faith-mega-menu__divider" aria-hidden="true"></div>
+
+    <!-- ===== COLUMN 2: Explore + Brand Moment ===== -->
+    <div class="faith-mega-menu__col faith-mega-menu__col--explore">
+      <p class="faith-mega-menu__col-title">
+        {{ section.settings.mega_col2_title | default: 'EXPLORE' }}
+      </p>
+      <ul class="faith-mega-menu__link-list" role="list">
+        <li class="faith-mega-menu__link-item">
+          <a href="{{ section.settings.explore_link_1 | default: '/collections/all' }}" class="faith-mega-menu__link faith-mega-menu__link--plain">
+            <span class="faith-mega-menu__link-text">{{ section.settings.explore_title_1 | default: 'Featured Collection' }}</span>
+          </a>
+        </li>
+        <li class="faith-mega-menu__link-item">
+          <a href="{{ section.settings.explore_link_2 | default: '/collections/all' }}" class="faith-mega-menu__link faith-mega-menu__link--plain">
+            <span class="faith-mega-menu__link-text">{{ section.settings.explore_title_2 | default: 'Best Sellers' }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Horizontal brand signature: [leaf sprig] FAITH-DRIVEN. / PURPOSE-BUILT. -->
+      {%- if section.settings.show_brand_moment != false -%}
+        <div class="faith-mega-menu__brand-moment">
+          {%- if section.settings.show_brand_icon != false -%}
+            <div class="faith-mega-menu__botanical-icon" aria-hidden="true">
+              {%- if section.settings.custom_brand_icon != blank -%}
+                {{
+                  section.settings.custom_brand_icon
+                  | image_url: width: 120
+                  | image_tag: loading: 'lazy', class: 'faith-mega-menu__custom-icon', alt: 'Faith Real Brand Icon'
+                }}
+              {%- else -%}
+                <!-- Exact 100% Faithful Botanical Sprig Vector Tracing -->
+                <svg
+                  width="34"
+                  height="50"
+                  viewBox="0 0 60 90"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Central upright stem -->
+                  <path d="M 30 84 L 30 20" stroke="#6E887E" stroke-width="1.6" stroke-linecap="round"/>
+
+                  <!-- Tier 1: Bottom Horizontal Leaf Pair -->
+                  <path d="M 30 68 C 22 65.5 11 66 5 69 C 11 73.5 22 72.5 30 68 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 28 68.5 C 20 68.5 13 69 6.5 69" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+                  <path d="M 30 68 C 38 65.5 49 66 55 69 C 49 73.5 38 72.5 30 68 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 32 68.5 C 40 68.5 47 69 53.5 69" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+
+                  <!-- Tier 2: Large 45° Upward Leaves -->
+                  <path d="M 30 65 C 20 58.5 9.5 52 7 47.5 C 12 44.5 22 52.5 30 65 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 29 64 C 21 57 15 51.5 8.5 48" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+                  <path d="M 30 65 C 40 58.5 50.5 52 53 47.5 C 48 44.5 38 52.5 30 65 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 31 64 C 39 57 45 51.5 51.5 48" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+
+                  <!-- Tier 3: Middle Upward Curved Leaves -->
+                  <path d="M 30 50 C 22 43 14 36 12 30 C 18 29.5 25 38.5 30 50 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 28 48 C 22 42 16 35.5 13.5 31.5" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+                  <path d="M 30 50 C 38 43 47 38 50 33.5 C 45 30.5 37 38.5 30 50 Z"
+                        stroke="#6E887E" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+                  <path d="M 32 48 C 39 43 45 37.5 48.5 34.5" stroke="#6E887E" stroke-width="1.0" stroke-linecap="round"/>
+
+                  <!-- Tier 4: Upper Steep Leaves -->
+                  <path d="M 30 36 C 24 30 18 24 19 16 C 24 18.5 28 27 30 36 Z"
+                        stroke="#6E887E" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+                  <path d="M 29 34 C 25 28 21 22.5 19.5 17.5" stroke="#6E887E" stroke-width="0.9" stroke-linecap="round"/>
+                  <path d="M 30 36 C 36 30 43 25 46 19 C 42 16.5 35 24 30 36 Z"
+                        stroke="#6E887E" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+                  <path d="M 31 34 C 36 29 41 23.5 44.5 20" stroke="#6E887E" stroke-width="0.9" stroke-linecap="round"/>
+
+                  <!-- Tier 5: Top Tip Leaves -->
+                  <path d="M 30 24 C 27 18 24 13 25 8 C 28 9.5 30 16.5 30 24 Z"
+                        stroke="#6E887E" stroke-width="1.1" stroke-linejoin="round" fill="none"/>
+                  <path d="M 29.5 22 C 28 17 26 12.5 25.2 9" stroke="#6E887E" stroke-width="0.8" stroke-linecap="round"/>
+                  <path d="M 30 22 C 32 16 35 10 37 4 C 33 4.5 30 12.5 30 22 Z"
+                        stroke="#6E887E" stroke-width="1.1" stroke-linejoin="round" fill="none"/>
+                  <path d="M 30.5 20 C 32.5 15 34.5 9.5 36.2 5" stroke="#6E887E" stroke-width="0.8" stroke-linecap="round"/>
+                </svg>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.brand_line_1 != blank or section.settings.brand_line_2 != blank -%}
+            <div class="faith-mega-menu__brand-copy">
+              {%- if section.settings.brand_line_1 != blank -%}
+                <span>{{ section.settings.brand_line_1 }}</span>
+              {%- endif -%}
+              {%- if section.settings.brand_line_2 != blank -%}
+                <span>{{ section.settings.brand_line_2 }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- ===== VERTICAL DIVIDER 2 (Only rendered when at least 1 feature tile exists) ===== -->
+    {%- if features_count > 0 -%}
+      <div class="faith-mega-menu__divider" aria-hidden="true"></div>
+    {%- endif -%}
+
+    <!-- ===== FEATURED TILES WRAPPER (Only rendered when at least 1 feature tile exists) ===== -->
+    {%- if features_count > 0 -%}
+      <div class="faith-mega-menu__tiles-area">
+
+        <!-- Tile: Shop Women -->
+        {%- if show_women -%}
+          <div class="faith-mega-tile">
+            <a
+              href="{{ section.settings.tile_women_link | default: '/collections/shirts' }}"
+              class="faith-mega-tile__img-link"
+              aria-label="{{ section.settings.women_image_alt | default: 'Shop Women' }}"
+            >
+              {%- if section.settings.tile_women_image != blank -%}
+                {{
+                  section.settings.tile_women_image
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'faith-mega-tile__img',
+                    alt: section.settings.women_image_alt | default: 'Shop Women – Faith Real Apparel'
+                }}
+              {%- else -%}
+                <img
+                  src="{{ 'faith-cat-tshirts.jpg' | asset_url }}"
+                  alt="{{ section.settings.women_image_alt | default: 'Shop Women – Faith Real Apparel' }}"
+                  class="faith-mega-tile__img"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </a>
+            {%- if section.settings.show_button_women != false and section.settings.tile_women_label != blank -%}
+              <div class="faith-mega-tile__cta">
+                <a href="{{ section.settings.tile_women_link | default: '/collections/shirts' }}" class="faith-mega-tile__btn">
+                  {{ section.settings.tile_women_label | default: 'SHOP WOMEN' }}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <!-- Tile: Shop Men -->
+        {%- if show_men -%}
+          <div class="faith-mega-tile">
+            <a
+              href="{{ section.settings.tile_men_link | default: '/collections/sweatshirts-outerwear' }}"
+              class="faith-mega-tile__img-link"
+              aria-label="{{ section.settings.men_image_alt | default: 'Shop Men' }}"
+            >
+              {%- if section.settings.tile_men_image != blank -%}
+                {{
+                  section.settings.tile_men_image
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'faith-mega-tile__img',
+                    alt: section.settings.men_image_alt | default: 'Shop Men – Faith Real Apparel'
+                }}
+              {%- else -%}
+                <img
+                  src="{{ 'faith-cat-outerwear.jpg' | asset_url }}"
+                  alt="{{ section.settings.men_image_alt | default: 'Shop Men – Faith Real Apparel' }}"
+                  class="faith-mega-tile__img"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </a>
+            {%- if section.settings.show_button_men != false and section.settings.tile_men_label != blank -%}
+              <div class="faith-mega-tile__cta">
+                <a href="{{ section.settings.tile_men_link | default: '/collections/sweatshirts-outerwear' }}" class="faith-mega-tile__btn">
+                  {{ section.settings.tile_men_label | default: 'SHOP MEN' }}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      </div><!-- /.faith-mega-menu__tiles-area -->
+    {%- endif -%}
+
+  </div><!-- /.faith-mega-menu__inner -->
+</div><!-- /.faith-mega-menu -->

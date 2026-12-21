@@ -1,0 +1,183 @@
+{%- style -%}
+  .section-{{ section.id }}-steps {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-steps {
+      padding-top: {{ section.settings.padding_top_desktop | default: 90 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 90 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="faith-ambassador-steps section-{{ section.id }}-steps" aria-labelledby="AmbassadorStepsHeading-{{ section.id }}">
+  <div class="faith-ambassador-steps__inner">
+    
+    <!-- Section Header -->
+    <div class="faith-ambassador-steps__header faith-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-ambassador-steps__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+
+      <h2 id="AmbassadorStepsHeading-{{ section.id }}" class="faith-ambassador-steps__title">
+        {{ section.settings.heading | default: 'How It Works' }}
+      </h2>
+
+      {%- if section.settings.copy != blank -%}
+        <p class="faith-ambassador-steps__subtitle">
+          {{ section.settings.copy }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Steps Grid -->
+    <div class="faith-ambassador-steps__grid">
+      {%- for block in section.blocks -%}
+        <div class="faith-ambassador-step-card faith-reveal faith-stagger-{{ forloop.index | modulo: 4 }}" {{ block.shopify_attributes }}>
+          <div class="faith-ambassador-step-card__number">0{{ forloop.index }}</div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="faith-ambassador-step-card__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="faith-ambassador-step-card__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ambassador — How It Works",
+  "tag": "section",
+  "class": "section-brand-ambassador-how-it-works",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SIMPLE & TRANSPARENT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How The Program Works"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting Copy",
+      "default": "Getting started is simple. We partner with you through our official ambassador platform."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 90
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Apply"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Step Description",
+          "default": "Fill out our quick ambassador application through our secure portal."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ambassador — How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Apply Online",
+            "text": "Submit a simple application through our secure ambassador portal with your name and social profile."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Review & Welcome",
+            "text": "Our team reviews every submission to ensure shared alignment and welcomes approved partners into the program."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Share Your Link",
+            "text": "Receive your personal ambassador referral link and custom code to share with your audience and community."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Grow Together",
+            "text": "Track your referrals, earn commission on qualifying orders, and connect with exclusive brand opportunities."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

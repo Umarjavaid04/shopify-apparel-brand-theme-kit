@@ -1,0 +1,129 @@
+{%- comment -%}
+  Faith Real Apparel — AI Imagery Disclosure
+  Content comes from the Shopify Page body (Admin → Pages) so merchants can edit without Liquid.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-disclosure {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    padding-top: {{ section.settings.padding_top | default: 48 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 64 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-disclosure {
+      padding-top: {{ section.settings.padding_top_desktop | default: 72 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 88 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="faith-disclosure section-{{ section.id }}-disclosure"
+  aria-labelledby="FaithDisclosureHeading-{{ section.id }}"
+>
+  <div class="faith-disclosure__inner">
+    <header class="faith-disclosure__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faith-disclosure__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h1 id="FaithDisclosureHeading-{{ section.id }}" class="faith-disclosure__title">
+        {{ page.title | default: section.settings.heading | escape }}
+      </h1>
+
+      <div class="faith-disclosure__rule" aria-hidden="true"></div>
+    </header>
+
+    <div class="faith-disclosure__body rte">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- elsif section.settings.fallback_content != blank -%}
+        {{ section.settings.fallback_content }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AI Imagery Disclosure",
+  "tag": "section",
+  "class": "section-faith-disclosure",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Primary disclosure text is edited in Shopify Admin → Pages → AI Imagery Disclosure. Theme settings below are layout only."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TRANSPARENCY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "AI Imagery Disclosure"
+    },
+    {
+      "type": "richtext",
+      "id": "fallback_content",
+      "label": "Fallback content",
+      "info": "Used only if the Shopify page body is empty."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 88
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Imagery Disclosure"
+    }
+  ]
+}
+{% endschema %}

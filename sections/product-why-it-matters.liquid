@@ -1,0 +1,405 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .why-it-matters-section {
+    background-color: {{ section.settings.bg_color | default: '#FAF8F5' }};
+    color: #1A1D20;
+    width: 100%;
+    border-top: 1px solid rgba(49, 72, 92, 0.08);
+  }
+
+  .why-it-matters-section .page-width {
+    max-width: 1180px !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    margin: 0 auto !important;
+  }
+
+  @media screen and (min-width: 990px) {
+    .why-it-matters-section .page-width {
+      padding-left: 3rem !important;
+      padding-right: 3rem !important;
+    }
+  }
+
+  .why-it-matters__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 990px) {
+    .why-it-matters__grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 5.5rem;
+      row-gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  .why-it-matters__col {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .why-it-matters__heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 1.8vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1A1D20;
+    margin: 0 0 1.6rem 0;
+    line-height: 1.25;
+  }
+
+  /* Left Column Styling */
+  .why-it-matters__desc {
+    font-size: 1.45rem;
+    line-height: 1.65;
+    color: #4A5058;
+    margin-bottom: 2.4rem;
+    max-width: 520px;
+  }
+
+  .why-it-matters__desc p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .why-it-matters__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .why-it-matters__list-item {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+  }
+
+  .why-it-matters__icon-wrap {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #31485C;
+  }
+
+  .why-it-matters__item-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #23272B;
+    line-height: 1.4;
+  }
+
+  /* Right Column Styling */
+  .why-it-matters__features {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .why-it-matters__feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .why-it-matters__feature-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #31485C;
+    margin-top: 0.2rem;
+  }
+
+  .why-it-matters__feature-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .why-it-matters__feature-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #1A1D20;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .why-it-matters__feature-desc {
+    font-size: 1.38rem;
+    line-height: 1.55;
+    color: #5A626A;
+    margin: 0;
+  }
+{%- endstyle -%}
+
+<section class="why-it-matters-section section-{{ section.id }}-padding" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <div class="why-it-matters__grid">
+      
+      <!-- Left Column: Why This Design Matters -->
+      <div class="why-it-matters__col why-it-matters__col--left">
+        {%- if section.settings.left_heading != blank -%}
+          <h2 class="why-it-matters__heading">{{ section.settings.left_heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.left_description != blank -%}
+          <div class="why-it-matters__desc">
+            {{ section.settings.left_description }}
+          </div>
+        {%- endif -%}
+
+        <ul class="why-it-matters__list" role="list">
+          {%- if section.settings.left_item_1_text != blank -%}
+            <li class="why-it-matters__list-item">
+              <span class="why-it-matters__icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.25 7.5 12.5 7.5 12.5s7.5-7.25 7.5-12.5A7.5 7.5 0 0 0 12 2z"/><path d="M12 6.5v5"/><path d="M9.5 8.5h5"/></svg>
+              </span>
+              <span class="why-it-matters__item-text">{{ section.settings.left_item_1_text }}</span>
+            </li>
+          {%- endif -%}
+
+          {%- if section.settings.left_item_2_text != blank -%}
+            <li class="why-it-matters__list-item">
+              <span class="why-it-matters__icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </span>
+              <span class="why-it-matters__item-text">{{ section.settings.left_item_2_text }}</span>
+            </li>
+          {%- endif -%}
+
+          {%- if section.settings.left_item_3_text != blank -%}
+            <li class="why-it-matters__list-item">
+              <span class="why-it-matters__icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M15.5 8.5h.01"/><path d="M12 8.5h.01"/><path d="M8.5 8.5h.01"/></svg>
+              </span>
+              <span class="why-it-matters__item-text">{{ section.settings.left_item_3_text }}</span>
+            </li>
+          {%- endif -%}
+
+          {%- if section.settings.left_item_4_text != blank -%}
+            <li class="why-it-matters__list-item">
+              <span class="why-it-matters__icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7h8"/><path d="M9 21h6"/><path d="M12 7c-2.5 2-4 4.5-4 7a4 4 0 0 0 8 0c0-2.5-1.5-5-4-7z"/></svg>
+              </span>
+              <span class="why-it-matters__item-text">{{ section.settings.left_item_4_text }}</span>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <!-- Right Column: What You'll Love -->
+      <div class="why-it-matters__col why-it-matters__col--right">
+        {%- if section.settings.right_heading != blank -%}
+          <h2 class="why-it-matters__heading">{{ section.settings.right_heading }}</h2>
+        {%- endif -%}
+
+        <div class="why-it-matters__features">
+          <!-- Feature 1: Premium soft cotton -->
+          {%- if section.settings.right_item_1_title != blank -%}
+            <div class="why-it-matters__feature-item">
+              <span class="why-it-matters__feature-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9c0-.46-.04-.92-.1-1.36a5.3 5.3 0 0 0-4.4-4.4 5.3 5.3 0 0 0-8.98 0 5.3 5.3 0 0 0-4.4 4.4c-.06.44-.1.9-.1 1.36a9 9 0 0 0 9 9z"/><path d="M12 12c-1.5 2.5-3 5-3 7"/><path d="M12 12c1.5 2.5 3 5 3 7"/><path d="M12 7v5"/></svg>
+              </span>
+              <div class="why-it-matters__feature-content">
+                <h3 class="why-it-matters__feature-title">{{ section.settings.right_item_1_title }}</h3>
+                {%- if section.settings.right_item_1_desc != blank -%}
+                  <p class="why-it-matters__feature-desc">{{ section.settings.right_item_1_desc }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- Feature 2: Everyday fit -->
+          {%- if section.settings.right_item_2_title != blank -%}
+            <div class="why-it-matters__feature-item">
+              <span class="why-it-matters__feature-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 2 7l4 3v11h12V10l4-3-4-4a4 4 0 0 1-8 0 4 4 0 0 1-4 0Z"/></svg>
+              </span>
+              <div class="why-it-matters__feature-content">
+                <h3 class="why-it-matters__feature-title">{{ section.settings.right_item_2_title }}</h3>
+                {%- if section.settings.right_item_2_desc != blank -%}
+                  <p class="why-it-matters__feature-desc">{{ section.settings.right_item_2_desc }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- Feature 3: Faith-driven mission -->
+          {%- if section.settings.right_item_3_title != blank -%}
+            <div class="why-it-matters__feature-item">
+              <span class="why-it-matters__feature-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
+              </span>
+              <div class="why-it-matters__feature-content">
+                <h3 class="why-it-matters__feature-title">{{ section.settings.right_item_3_title }}</h3>
+                {%- if section.settings.right_item_3_desc != blank -%}
+                  <p class="why-it-matters__feature-desc">{{ section.settings.right_item_3_desc }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why This Design Matters",
+  "tag": "section",
+  "class": "section-product-why-it-matters",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "header",
+      "content": "Left Column: Design Story"
+    },
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left Heading",
+      "default": "WHY THIS DESIGN MATTERS"
+    },
+    {
+      "type": "richtext",
+      "id": "left_description",
+      "label": "Left Description",
+      "default": "<p>This shirt is more than words—it's a testimony. A daily reminder of grace, redemption, and the hope we have in Jesus.</p>"
+    },
+    {
+      "type": "text",
+      "id": "left_item_1_text",
+      "label": "Left Item 1 Text",
+      "default": "Share your faith without saying a word"
+    },
+    {
+      "type": "text",
+      "id": "left_item_2_text",
+      "label": "Left Item 2 Text",
+      "default": "Encourage someone who needs hope"
+    },
+    {
+      "type": "text",
+      "id": "left_item_3_text",
+      "label": "Left Item 3 Text",
+      "default": "Designed to start conversations"
+    },
+    {
+      "type": "text",
+      "id": "left_item_4_text",
+      "label": "Left Item 4 Text",
+      "default": "Connection To God"
+    },
+    {
+      "type": "header",
+      "content": "Right Column: What You'll Love"
+    },
+    {
+      "type": "text",
+      "id": "right_heading",
+      "label": "Right Heading",
+      "default": "WHAT YOU'LL LOVE"
+    },
+    {
+      "type": "text",
+      "id": "right_item_1_title",
+      "label": "Feature 1 Title",
+      "default": "Premium soft cotton"
+    },
+    {
+      "type": "text",
+      "id": "right_item_1_desc",
+      "label": "Feature 1 Description",
+      "default": "Comfortable, breathable, and built to last."
+    },
+    {
+      "type": "text",
+      "id": "right_item_2_title",
+      "label": "Feature 2 Title",
+      "default": "Everyday fit"
+    },
+    {
+      "type": "text",
+      "id": "right_item_2_desc",
+      "label": "Feature 2 Description",
+      "default": "Classic unisex fit that works for everyone."
+    },
+    {
+      "type": "text",
+      "id": "right_item_3_title",
+      "label": "Feature 3 Title",
+      "default": "Faith-driven mission"
+    },
+    {
+      "type": "text",
+      "id": "right_item_3_desc",
+      "label": "Feature 3 Description",
+      "default": "We give back to Kingdom-focused causes."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why This Design Matters"
+    }
+  ]
+}
+{% endschema %}
